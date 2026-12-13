@@ -18,6 +18,10 @@ Zenodo archives a GitHub release automatically and mints a DOI once the reposito
 - [ ] Version numbers agree: `CITATION.cff`, `.zenodo.json`, README status line
 - [ ] Session logs up to date; open assessments still marked "open for community review"
 
+## Done for v0.2.0
+
+Released 2026-12-13; DOI 10.5281/zenodo.25151874.
+
 ## Afterwards
 
 Use the concept DOI (all versions) when citing the project in general and the version DOI when citing a specific spec version.

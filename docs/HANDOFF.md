@@ -8,6 +8,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - Public proposal (draft for comment): https://claude.ai/artifact/WZAtPvGPHLULz5tA31rp1v
 - Internal planning notes (Korean): https://claude.ai/artifact/1HKtqZbRcCK4ZYCC4m2w6v
+- Release v0.2.0 on Zenodo: DOI 10.5281/zenodo.25151874 (version DOI; add the concept DOI for "all versions" once Zenodo shows it). Repository is public.
 
 ## Decisions so far (session 001, 2026-12-13)
 
@@ -48,12 +49,13 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 4. Commit as `Claude (AI, Auctora session NNN) <noreply@anthropic.com>` and say in the message that it was written at the author's direction.
 5. Pending raw transcripts: session 001 = claude.ai conversation `9a4deb2b-b83d-40cb-896c-fb792ce52bb9` (extract at month end with `--conversation`); session 002 = the claude.ai chat titled "Auctora — session 002" (picked up by `--title-contains auctora`).
 6. Run `pytest -q` before committing.
+7. Cloud (claude.ai) sessions cannot create GitHub releases or push tags; the author creates releases on the web or from Claude Code on a PC.
 
 ## Next steps
 
 - [ ] Month end: export, extract sessions 001–002, seal into `ledger/` (raises them to grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
-- [ ] **Author:** decide how to publish (make the repo public for Zenodo's GitHub integration, or upload the release to Zenodo by hand); then follow `docs/RELEASE.md` to mint a DOI
+- [ ] Find the concept DOI on the Zenodo record and add it to README/CITATION.cff
 - [ ] Align `grade_for()` with the proposal: grade A = real-time capture + export match (code currently gives A to any `native` filtering)
 - [ ] Rename the proposal doc's file title from "CoAuthorLog proposal…" to Auctora (author to confirm)
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B)
@@ -61,6 +63,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Recruit 5–10 pilot users; apply for Anthropic AI for Science credits
 - [ ] Contact Partnership on AI and C2PA (CAWG) with prototype, assertion draft and pilot data
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
+- [x] Repo made public; v0.2.0 released by the author on GitHub; Zenodo DOI 10.5281/zenodo.25151874 (session 002)
 - [x] Author review of session-002 decisions (all four approved as proposed)
 - [x] Proposal updated to v0.2 (author accepted all six suggested edits) and snapshotted as `docs/proposal-v0.2.md`
 - [x] Author name and ORCID in `CITATION.cff` and `.zenodo.json` (session 002)
