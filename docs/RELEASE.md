@@ -4,7 +4,7 @@ Zenodo archives a GitHub release automatically and mints a DOI once the reposito
 
 ## Author steps (cannot be done by an AI session)
 
-1. **Fill in your name** (and ORCID) in `CITATION.cff` and `.zenodo.json`, replacing `AUTHOR_FAMILY_NAME` / `AUTHOR_GIVEN_NAMES`. Zenodo lists only human creators; the AI contribution is stated in the description and in `logs/`.
+1. ~~Fill in your name and ORCID~~ — done in session 002 (Haeseong Han, 0009-0004-4982-1886). Zenodo lists only human creators; the AI contribution is stated in the description and in `logs/`.
 2. **Decide what goes public.** The proposal and planning notes are private claude.ai artifacts (`docs/links.md`). If the proposal is ready, export it as PDF or Markdown into `docs/proposal-v0.2.*`. Keep the Korean planning notes out unless you want them public.
 3. **Privacy pass.** Run `python tools/auctora.py validate` on every file in `ledger/objects/` (if any) and skim `logs/` for anything you would not want archived forever. A Zenodo record cannot be deleted, only versioned.
 4. **Link Zenodo.** Sign in to zenodo.org with GitHub → *GitHub* settings → switch on `auctora-project/auctora`.

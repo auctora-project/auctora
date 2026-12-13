@@ -52,13 +52,14 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - [ ] Month end: export, extract sessions 001–002, seal into `ledger/` (raises them to grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
-- [ ] **Author:** fill in name/ORCID in `CITATION.cff` and `.zenodo.json`; decide whether to export the proposal into `docs/`; follow `docs/RELEASE.md` to mint a DOI
+- [ ] **Author:** decide whether to export the proposal into `docs/`; link Zenodo to GitHub and follow `docs/RELEASE.md` to mint a DOI
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B)
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] Recruit 5–10 pilot users; apply for Anthropic AI for Science credits
 - [ ] Contact Partnership on AI and C2PA (CAWG) with prototype, assertion draft and pilot data
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
 - [x] Author review of session-002 decisions (all four approved as proposed)
+- [x] Author name and ORCID in `CITATION.cff` and `.zenodo.json` (session 002)
 - [x] Contribution mapper v0 (session 002)
 - [x] Align contribution schema with STM's 9 categories and a C2PA assertion draft (session 002)
 - [x] Tests and CI (session 002)
