@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Seal a Claude Code session into the Auctora ledger automatically.
+
+Claude Code stores each session's transcript as a JSON Lines file on your
+computer. Registered as a SessionEnd hook (see .claude/settings.json), this
+script receives the transcript path on stdin when a session ends, converts it
+to an Auctora upload with automatic masking, seals it, and commits the ledger.
+
+Manual use:  python tools/claude_code_capture.py --transcript PATH.jsonl
+Environment: AUCTORA_PROJECT (default "auctora"), AUCTORA_AUTOPUSH=1 to push.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from extract_claude_export import mask  # noqa: E402
+
+
+def block_text(content) -> str:
+    if isinstance(content, str):
+        return content
+    parts = []
+    for c in content or []:
+        t = c.get("type")
+        if t == "text" and c.get("text"):
+            parts.append(c["text"])
+        elif t == "tool_use":
+            parts.append(f"[tool call: {c.get('name', '')}] "
+                         + json.dumps(c.get("input", {}), ensure_ascii=False)[:2000])
+        elif t == "tool_result":
+            body = c.get("content")
+            body = block_text(body) if isinstance(body, list) else str(body or "")
+            parts.append("[tool result] " + body[:2000])
+    return "\n\n".join(parts)
+
+
+def transcript_to_upload(path: Path, session_id: str, project: str) -> dict:
+    messages, total, model = [], {}, ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if rec.get("type") not in ("user", "assistant"):
+            continue
+        msg = rec.get("message") or {}
+        model = msg.get("model") or model
+        text = block_text(msg.get("content"))
+        if not text.strip():
+            continue
+        text, counts = mask(text)
+        for k, v in counts.items():
+            total[k] = total.get(k, 0) + v
+        messages.append({
+            "index": len(messages) + 1,
+            "role": "user" if rec["type"] == "user" else "assistant",
+            "timestamp": rec.get("timestamp"),
+            "content": text,
+            "redactions": counts,
+        })
+    return {
+        "schema_version": "0.2",
+        "project_id": project,
+        "source": {
+            "tool": "Claude Code",
+            "model": model,
+            "conversation_id": session_id,
+            "exported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        },
+        "processing": {"filtered_by": "script", "capture": "realtime_hook",
+                       "prompt_version": "cc-capture-0.1", "part": 1, "total_parts": 1},
+        "messages": messages,
+        "redaction_summary": total,
+        "notes": "Captured automatically from the local Claude Code transcript at session end.",
+    }
+
+
+def run(cmd):
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--transcript")
+    p.add_argument("--session-id", default="")
+    a = p.parse_args()
+
+    if a.transcript:
+        transcript, session_id = Path(a.transcript), a.session_id or Path(a.transcript).stem
+    else:  # called as a hook: JSON on stdin
+        event = json.load(sys.stdin)
+        transcript = Path(event.get("transcript_path", ""))
+        session_id = event.get("session_id", transcript.stem)
+    if not transcript.is_file():
+        print("Auctora: no transcript found, nothing sealed", file=sys.stderr)
+        return 0  # never block the user's session
+
+    upload = transcript_to_upload(transcript, session_id, os.environ.get("AUCTORA_PROJECT", "auctora"))
+    if not upload["messages"]:
+        return 0
+    inbox = ROOT / "uploads"
+    inbox.mkdir(exist_ok=True)
+    out = inbox / f"claude-code-{session_id}.json"
+    out.write_text(json.dumps(upload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    seal = run([sys.executable, "tools/auctora.py", "seal", str(out), "--force"])
+    print(seal.stdout.strip() or seal.stderr.strip(), file=sys.stderr)
+    run(["git", "add", "ledger"])
+    commit = run(["git", "commit", "-m", f"Seal Claude Code session {session_id[:8]} (auto)"])
+    if commit.returncode == 0 and os.environ.get("AUCTORA_AUTOPUSH") == "1":
+        run(["git", "push"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

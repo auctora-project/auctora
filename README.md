@@ -24,6 +24,16 @@ python tools/auctora.py verify --ledger /tmp/demo
 
 Anchor the head with an external timestamp so the history cannot be rewritten later, for example with [OpenTimestamps](https://opentimestamps.org): `ots stamp ledger/HEAD.txt`.
 
+## How to record your sessions
+
+| Where you work | How it is recorded | Effort | Grade |
+|---|---|---|---|
+| Claude Code on your computer | `.claude/settings.json` runs `tools/claude_code_capture.py` when a session ends: the local transcript is masked, sealed and committed automatically (`AUCTORA_AUTOPUSH=1` to also push) | None after setup | B |
+| claude.ai chats, monthly | Export once a month, then `tools/extract_claude_export.py EXPORT.zip --title-contains auctora --since YYYY-MM-01 --out-dir uploads/` and seal each file. Only matching conversations leave your computer. | ~10 min/month | C |
+| claude.ai chats, per session | Ask Claude to write a contribution summary into `logs/` and commit it | One request | D |
+
+The friction of per-conversation export is itself an argument for AI providers to offer signed exports of single conversations.
+
 ## What it does not claim
 
 Sealing proves a record was not changed after it was sealed. It does not prove the record is complete: use of other accounts, tools or devices is invisible. Records carry a grade (A–D) that says how much can be independently checked.

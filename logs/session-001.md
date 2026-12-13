@@ -17,6 +17,7 @@
 | Phases and incentives | Set phases (user-filtered upload → server filtering → API workspace), reminders, connector incentives, transparency score | Specified tags, JSON schema, filtering prompt, legal risks | Shared |
 | Strategy and governance | Chose release-first, US start, broad scope, AI-company sponsors, consortium handover, open community review | Proposed C2PA/PAI positioning, stakeholder map, conflict-of-interest safeguards; found closely related projects | Shared |
 | Multi-AI attribution | Proposed assessing contributions between AIs, including work with no human involvement | Designed contributor/relation model and `human_oversight` field in `spec/contribution-v0.1.schema.json` | Shared |
+| Recording workflow | Asked whether exporting the whole organization each time was sustainable; asked for batch extraction and automatic capture | Built single/batch export extractor and a Claude Code SessionEnd hook that seals transcripts automatically (grade B) | Shared |
 | Naming | Delegated the choice; flagged that "Handprint" was likely trademarked; approved "Auctora" | Proposed names, checked conflicts (dropped CoAuthorLog, Provenote, ProvTrail, Handprint); proposed "Auctora" | Shared |
 | Code (v0.2 prototype) | Asked to move fast on the next steps | Wrote schema, prompt, CLI and tests | Led |
 | Writing | Reviewed direction | Drafted the internal plan, the public proposal and this repository | Led |

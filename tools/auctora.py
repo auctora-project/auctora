@@ -32,6 +32,16 @@ TAGS = ["PATIENT_NAME", "PATIENT_ID", "DATE", "CONTACT", "OTHER_PHI",
         "THIRD_PARTY", "SECRET", "CONFIDENTIAL"]
 GRADE_BY_FILTER = {"native": "A", "server_ai": "B", "script": "C", "user_ai": "C", "none": "C"}
 
+
+def grade_for(proc: dict) -> str:
+    """Native capture is A; real-time capture (hook or connector) is at least B;
+    after-the-fact uploads are C. Export cross-checks can raise B to A later."""
+    if proc["filtered_by"] == "native":
+        return "A"
+    if proc.get("capture") in ("realtime_hook", "connector"):
+        return "B"
+    return GRADE_BY_FILTER[proc["filtered_by"]]
+
 # Heuristic patterns for identifiers that survived filtering.
 LEFTOVER_PATTERNS = {
     "email": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
@@ -162,7 +172,7 @@ def cmd_seal(args) -> int:
         "object_hash": object_hash,
         "source": upload["source"],
         "processing": proc,
-        "grade": GRADE_BY_FILTER[proc["filtered_by"]],
+        "grade": grade_for(proc),
         "message_count": len(upload["messages"]),
         "redaction_summary": upload["redaction_summary"],
         "validation_warnings": problems,
