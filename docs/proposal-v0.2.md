@@ -38,6 +38,8 @@ Closely related efforts we intend to build on and collaborate with, not compete 
 - **"What if we all just submit the transcripts?"**: a NeurIPS 2026 paper on provenance and auditability for AI-native research ([NeurIPS](https://neurips.cc/virtual/2026/166234)).
 - **Writing-process records outside academia**: Nibtrace (hash-chained writing sessions in WordPress) and Writion (third-party development records for creative work) ([Nibtrace](https://wordpress.org/plugins/nibtrace-human-written/), [Writion](https://writion.co.nz)).
 - **Writing-app authorship records**: [Skeleton Draft](https://www.producthunt.com/p/skeleton-draft/writers-shouldn-t-have-to-prove-they-re-human) records every AI action and can export an authorship document comparing user-authored and AI-assisted material; [Emboss in Ellipsus](https://help.ellipsus.com/article/emboss) shares an opt-in writing history and states plainly that it is not an AI detector.
+- **Authorship marking in editors**: [iA Writer](https://ia.net/writer/support/editor/authorship) attributes text to authors, including AI, and detects conversations pasted from ChatGPT.
+- **Showing the process to readers**: [DraftMarks](https://arxiv.org/abs/2509.23505) (Stanford, arXiv 2025) turns human–AI interaction logs into familiar editing marks so readers can see how a co-written text came about.
 - **Agent audit trails**: Provenrail (signed, hash-chained records of AI agent calls), whose stated principle "completeness is never claimed" matches ours ([Provenrail](https://pypi.org/project/provenrail/)).
 
 Our specific contribution is the combination: cross-tool conversation logs, section-level mapping to manuscripts, explicit verification grades, and a path to a C2PA-aligned standard.
@@ -228,3 +230,5 @@ The author approved the four design decisions as recommended, on explanations an
 - [IPTC Digital Source Type vocabulary](https://cv.iptc.org/newscodes/digitalsourcetype/)
 - [Skeleton Draft — Writers shouldn't have to prove they're human](https://www.producthunt.com/p/skeleton-draft/writers-shouldn-t-have-to-prove-they-re-human)
 - [Ellipsus — Emboss](https://help.ellipsus.com/article/emboss)
+- [iA Writer — Authorship](https://ia.net/writer/support/editor/authorship)
+- [DraftMarks: Enhancing Transparency in Human-AI Co-Writing Through Interactive Skeuomorphic Process Traces (arXiv 2509.23505)](https://arxiv.org/abs/2509.23505)
