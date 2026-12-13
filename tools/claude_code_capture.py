@@ -3,7 +3,8 @@
 """Seal a Claude Code session into the Auctora ledger automatically.
 
 Claude Code stores each session's transcript as a JSON Lines file on your
-computer. Registered as a SessionEnd hook (see .claude/settings.json), this
+computer. Registered as a SessionEnd hook (opt in by copying
+.claude/settings.example.json to .claude/settings.local.json), this
 script receives the transcript path on stdin when a session ends, converts it
 to an Auctora upload with automatic masking, seals it, and commits the ledger.
 

@@ -20,6 +20,7 @@
 | Documentation | — | Updated README, HANDOFF and this log | Led |
 | Proposal update | Chose "review, then include"; accepted all six suggested edits | Checked the proposal against session-002 changes; found an internal contradiction (session 1 marked both "confirmed" and "not finalized"); proposed six edits; exported the snapshot | Shared |
 | Publication | Made the repository public; linked Zenodo; created release v0.2.0 on the web (the session is not allowed to create releases) | Checked the full history for secrets before going public; set the release date; prepared release notes; recorded DOI 10.5281/zenodo.25151874 | Shared |
+| Post-release risk review | Asked what problems the release could cause; approved fixing the top two | Listed eight risks; made the capture hook opt-in (clones were auto-recording) and added a not-for-misconduct-judgments warning | Shared |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded

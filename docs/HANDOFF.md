@@ -26,6 +26,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - Contribution mapper output is always a **draft proposed by `system`**. Paragraph origins: `ai_verbatim`, `ai_revised`, `ai_influenced`, `human_text` and `no_record`. `no_record` is never evidence of human authorship.
 - C2PA: custom assertion `org.auctora.contribution` (label provisional until there is a domain), embedding the record's hash by default; AI drafting sets `digitalSourceType` to `compositeWithTrainedAlgorithmicMedia`.
 - Claude Code tool results are recorded with role `tool`, never `user` (bug fix; not put to the author as a decision).
+- After release: capture hook is opt-in, and README/mapper state outputs are not for misconduct judgments (author approved). Ships in v0.2.1.
 - Zenodo/CFF creators list humans only, and AI contribution is stated in the description and in `logs/`.
 
 ## Repository map
@@ -34,7 +35,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - `prompts/filter-v0.2.md` — masking prompt for a user's own AI
 - `tools/auctora.py` — validate / seal / verify
 - `tools/extract_claude_export.py` — extract one or many conversations from a Claude export locally
-- `tools/claude_code_capture.py` + `.claude/settings.json` — auto-seal Claude Code sessions at SessionEnd
+- `tools/claude_code_capture.py` + `.claude/settings.example.json` — auto-seal Claude Code sessions at SessionEnd (opt in: copy to `.claude/settings.local.json`; off by default so clones are never recorded)
 - `tools/contribution_mapper.py` — map / report / check / c2pa (manuscript paragraphs ↔ sealed messages)
 - `tests/` (pytest, 37 tests) and `.github/workflows/tests.yml` (CI)
 - `CITATION.cff`, `.zenodo.json`, `docs/RELEASE.md` — DOI release prep
@@ -58,7 +59,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Find the concept DOI on the Zenodo record and add it to README/CITATION.cff
 - [ ] Align `grade_for()` with the proposal: grade A = real-time capture + export match (code currently gives A to any `native` filtering)
 - [ ] Rename the proposal doc's file title from "CoAuthorLog proposal…" to Auctora (author to confirm)
-- [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B)
+- [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] Recruit 5–10 pilot users; apply for Anthropic AI for Science credits
 - [ ] Contact Partnership on AI and C2PA (CAWG) with prototype, assertion draft and pilot data

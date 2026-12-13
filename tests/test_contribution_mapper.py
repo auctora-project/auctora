@@ -90,6 +90,7 @@ def test_matrix_lists_every_paragraph(mapping):
     md = cm.matrix_markdown(mapping)
     for i in range(1, 6):
         assert f"| p{i} |" in md
+    assert "not for misconduct judgments" in md
 
 
 def test_map_refuses_broken_ledger(root, sealed):
