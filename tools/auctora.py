@@ -30,7 +30,7 @@ SCHEMA = ROOT / "spec" / "upload-v0.2.schema.json"
 GENESIS = "0" * 64
 TAGS = ["PATIENT_NAME", "PATIENT_ID", "DATE", "CONTACT", "OTHER_PHI",
         "THIRD_PARTY", "SECRET", "CONFIDENTIAL"]
-GRADE_BY_FILTER = {"native": "A", "server_ai": "B", "user_ai": "C", "none": "C"}
+GRADE_BY_FILTER = {"native": "A", "server_ai": "B", "script": "C", "user_ai": "C", "none": "C"}
 
 # Heuristic patterns for identifiers that survived filtering.
 LEFTOVER_PATTERNS = {

@@ -26,7 +26,7 @@
       "required": ["filtered_by", "prompt_version", "part", "total_parts"],
       "additionalProperties": false,
       "properties": {
-        "filtered_by": { "enum": ["user_ai", "server_ai", "native", "none"] },
+        "filtered_by": { "enum": ["user_ai", "server_ai", "script", "native", "none"] },
         "filter_model": { "type": "string" },
         "prompt_version": { "type": "string" },
         "part": { "type": "integer", "minimum": 1 },

@@ -9,6 +9,7 @@ Open, field-agnostic records of who did what — human or AI — in research pap
 - `spec/upload-v0.2.schema.json` — the upload format for one filtered conversation.
 - `spec/contribution-v0.1.schema.json` — the contribution record: any mix of humans and AI models/agents, AI-to-AI relations (built on, revised, reviewed, verified, delegated), and a `human_oversight` level that can be `none` for fully AI-produced work.
 - `prompts/filter-v0.2.md` — a prompt you run in your own AI to mask patient data, third-party data, secrets and confidential material, and produce an upload.
+- `tools/extract_claude_export.py` — pulls ONE conversation out of a Claude data export on your own computer (the rest of the export never leaves it), masks emails, phone numbers, ID numbers and API keys, and writes an upload file.
 - `tools/auctora.py` — a small CLI:
   - `validate` checks the format, that declared tag counts match the text, and flags leftover emails, phone numbers, ID numbers and API keys.
   - `seal` stores the upload by its SHA-256 hash and appends hash-chained entries (one per conversation, one per message) to `ledger/ledger.jsonl`, then writes the chain head to `ledger/HEAD.txt`.
