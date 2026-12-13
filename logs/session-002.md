@@ -22,6 +22,7 @@
 | Publication | Made the repository public; linked Zenodo; created release v0.2.0 on the web (the session is not allowed to create releases) | Checked the full history for secrets before going public; set the release date; prepared release notes; recorded DOI 10.5281/zenodo.25151874 | Shared |
 | Post-release risk review | Asked what problems the release could cause; approved fixing the top two | Listed eight risks; made the capture hook opt-in (clones were auto-recording) and added a not-for-misconduct-judgments warning | Shared |
 | Citations | Noticed that related work from session 001 was missing from the references | Confirmed the omission (missed in session 001 and in this session's pre-release check); found links for Provenrail, Nibtrace, Writion; added a Related work section; proposed reference edits to the proposal; found four more related works (Skeleton Draft, Ellipsus Emboss, iA Writer Authorship, DraftMarks), which the author approved adding | Shared |
+| Planning | Asked for big phases; said the first timeline was too loose; decided to start with non-sensitive fields and defer medical data | Proposed phases, then a compressed timeline once the author pushed back; pointed out the export need not wait for month end | Shared |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded

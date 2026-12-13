@@ -27,6 +27,8 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - C2PA: custom assertion `org.auctora.contribution` (label provisional until there is a domain), embedding the record's hash by default; AI drafting sets `digitalSourceType` to `compositeWithTrainedAlgorithmicMedia`.
 - Claude Code tool results are recorded with role `tool`, never `user` (bug fix; not put to the author as a decision).
 - After release: capture hook is opt-in, and README/mapper state outputs are not for misconduct judgments (author approved). Ships in v0.2.1.
+- **Scope (author, session 002): start with non-sensitive fields; medical/patient data is deferred.** Pilots begin in fields without patient data (e.g. computer science/AI, social science, meta-research). PHI tags and HIPAA-oriented filtering stay in the code for later. Server-side capture no longer waits on medical privacy review; general personal-data masking still applies.
+- **Pace (author, session 002): compressed timeline.** Export and seal now instead of waiting for month end; contact related projects in parallel with development.
 - Zenodo/CFF creators list humans only, and AI contribution is stated in the description and in `logs/`.
 
 ## Repository map
@@ -54,15 +56,19 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 ## Next steps
 
-- [ ] Month end: export, extract sessions 001–002, seal into `ledger/` (raises them to grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
+- [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002, seal into `ledger/` (grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
+- [ ] This week: release v0.2.1 (opt-in capture, misconduct warning, related work)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
 - [ ] Find the concept DOI on the Zenodo record and add it to README/CITATION.cff
 - [ ] Align `grade_for()` with the proposal: grade A = real-time capture + export match (code currently gives A to any `native` filtering)
 - [ ] Rename the proposal doc's file title from "CoAuthorLog proposal…" to Auctora (author to confirm)
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
-- [ ] Recruit 5–10 pilot users; apply for Anthropic AI for Science credits
-- [ ] Contact Partnership on AI and C2PA (CAWG) with prototype, assertion draft and pilot data
+- [ ] By end of December: publish a pilot call; recruit 5–10 pilot users from non-sensitive fields (CS/AI, social science, meta-research); apply for Anthropic AI for Science credits
+- [ ] Next week: contact 3–4 related projects (Provenrail, cowriting-editor, DraftMarks authors, AI Provenance Passport)
+- [ ] January: contact Partnership on AI, C2PA (CAWG) and STM with prototype, assertion draft and early pilot data
+- [ ] February: v0.3 from pilot feedback; short preprint on results
+- [ ] Later: medical/patient-data use (HIPAA review, server-side PHI filtering)
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
 - [x] Repo made public; v0.2.0 released by the author on GitHub; Zenodo DOI 10.5281/zenodo.25151874 (session 002)
 - [x] Author review of session-002 decisions (all four approved as proposed)
