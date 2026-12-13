@@ -37,6 +37,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - `tools/contribution_mapper.py` — map / report / check / c2pa (manuscript paragraphs ↔ sealed messages)
 - `tests/` (pytest, 37 tests) and `.github/workflows/tests.yml` (CI)
 - `CITATION.cff`, `.zenodo.json`, `docs/RELEASE.md` — DOI release prep
+- `docs/proposal-v0.2.md` — snapshot of the public proposal for the release
 - `logs/` — per-session contribution summaries; `ledger/` — sealed records
 
 ## Session conventions
@@ -52,13 +53,16 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - [ ] Month end: export, extract sessions 001–002, seal into `ledger/` (raises them to grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
-- [ ] **Author:** decide whether to export the proposal into `docs/`; link Zenodo to GitHub and follow `docs/RELEASE.md` to mint a DOI
+- [ ] **Author:** decide how to publish (make the repo public for Zenodo's GitHub integration, or upload the release to Zenodo by hand); then follow `docs/RELEASE.md` to mint a DOI
+- [ ] Align `grade_for()` with the proposal: grade A = real-time capture + export match (code currently gives A to any `native` filtering)
+- [ ] Rename the proposal doc's file title from "CoAuthorLog proposal…" to Auctora (author to confirm)
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B)
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] Recruit 5–10 pilot users; apply for Anthropic AI for Science credits
 - [ ] Contact Partnership on AI and C2PA (CAWG) with prototype, assertion draft and pilot data
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
 - [x] Author review of session-002 decisions (all four approved as proposed)
+- [x] Proposal updated to v0.2 (author accepted all six suggested edits) and snapshotted as `docs/proposal-v0.2.md`
 - [x] Author name and ORCID in `CITATION.cff` and `.zenodo.json` (session 002)
 - [x] Contribution mapper v0 (session 002)
 - [x] Align contribution schema with STM's 9 categories and a C2PA assertion draft (session 002)

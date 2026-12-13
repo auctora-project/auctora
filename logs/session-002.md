@@ -18,6 +18,7 @@
 | Contribution mapper v0.1 | Selected the task | Designed and wrote `tools/contribution_mapper.py`: paragraph matching, origins, record and statement drafting, record checks; switched from 5-word shingles to sequence alignment after a reworded paragraph scored too low | Led |
 | Zenodo preparation | Selected the task | Wrote `CITATION.cff`, `.zenodo.json` and `docs/RELEASE.md` with placeholders the author must fill in | Led |
 | Documentation | — | Updated README, HANDOFF and this log | Led |
+| Proposal update | Chose "review, then include"; accepted all six suggested edits | Checked the proposal against session-002 changes; found an internal contradiction (session 1 marked both "confirmed" and "not finalized"); proposed six edits; exported the snapshot | Shared |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded
