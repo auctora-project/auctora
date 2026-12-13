@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auctora.example/spec/upload-v0.2.schema.json",
+  "title": "Auctora conversation upload v0.2",
+  "description": "One AI conversation (or one part of it), filtered for sensitive data, ready to be sealed into a Auctora ledger.",
+  "type": "object",
+  "required": ["schema_version", "project_id", "source", "processing", "messages", "redaction_summary"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.2" },
+    "project_id": { "type": "string", "minLength": 1, "description": "Paper or project this conversation belongs to." },
+    "source": {
+      "type": "object",
+      "required": ["tool", "model", "exported_at"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "enum": ["ChatGPT", "Claude", "Gemini", "Copilot", "other"] },
+        "model": { "type": "string" },
+        "conversation_title": { "type": "string" },
+        "conversation_id": { "type": "string", "description": "Provider's conversation id, if known." },
+        "exported_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "processing": {
+      "type": "object",
+      "required": ["filtered_by", "prompt_version", "part", "total_parts"],
+      "additionalProperties": false,
+      "properties": {
+        "filtered_by": { "enum": ["user_ai", "server_ai", "native", "none"] },
+        "filter_model": { "type": "string" },
+        "prompt_version": { "type": "string" },
+        "part": { "type": "integer", "minimum": 1 },
+        "total_parts": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "role", "timestamp", "content", "redactions"],
+        "additionalProperties": false,
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "role": { "enum": ["user", "assistant", "system", "tool"] },
+          "timestamp": { "type": ["string", "null"], "format": "date-time" },
+          "content": { "type": "string" },
+          "redactions": { "$ref": "#/$defs/tagCounts" }
+        }
+      }
+    },
+    "redaction_summary": { "$ref": "#/$defs/tagCounts" },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "tagCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "PATIENT_NAME": { "type": "integer", "minimum": 0 },
+        "PATIENT_ID": { "type": "integer", "minimum": 0 },
+        "DATE": { "type": "integer", "minimum": 0 },
+        "CONTACT": { "type": "integer", "minimum": 0 },
+        "OTHER_PHI": { "type": "integer", "minimum": 0 },
+        "THIRD_PARTY": { "type": "integer", "minimum": 0 },
+        "SECRET": { "type": "integer", "minimum": 0 },
+        "CONFIDENTIAL": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

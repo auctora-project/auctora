@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.2",
+  "project_id": "example-paper",
+  "source": {
+    "tool": "Claude",
+    "model": "claude-opus-5-5",
+    "conversation_title": "Example: drafting a methods paragraph",
+    "exported_at": "2026-12-13T17:30:00+09:00"
+  },
+  "processing": {
+    "filtered_by": "user_ai",
+    "filter_model": "claude-opus-5-5",
+    "prompt_version": "0.2",
+    "part": 1,
+    "total_parts": 1
+  },
+  "messages": [
+    {
+      "index": 1,
+      "role": "user",
+      "timestamp": "2026-12-01T09:00:00+09:00",
+      "content": "I enrolled 120 workers from a health-screening program. One case, [PATIENT_NAME], had an unusual result. Help me describe the sampling method.",
+      "redactions": { "PATIENT_NAME": 1 }
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "timestamp": "2026-12-01T09:00:20+09:00",
+      "content": "Here is a draft: Participants were recruited consecutively from an occupational health-screening program...",
+      "redactions": {}
+    }
+  ],
+  "redaction_summary": {
+    "PATIENT_NAME": 1, "PATIENT_ID": 0, "DATE": 0, "CONTACT": 0,
+    "OTHER_PHI": 0, "THIRD_PARTY": 0, "SECRET": 0, "CONFIDENTIAL": 0
+  },
+  "notes": "Synthetic example. No real data."
+}
