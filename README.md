@@ -66,6 +66,22 @@ Do not use Auctora output, including the contribution mapper's labels and statem
 
 Sealing proves a record was not changed after it was sealed. It does not prove the record is complete: use of other accounts, tools or devices is invisible. Records carry a grade (A–D) that says how much can be independently checked.
 
+## Related work
+
+Auctora builds on, and hopes to collaborate with:
+
+- [cowriting-editor](https://github.com/dozwa/cowriting-editor) — editor with a hashed AI-use log; adding ChatGPT/Claude.ai export import
+- [AI Provenance Passport](https://preprints.jmir.org/preprint/107161) — machine-readable AI record for scientific publishing (JMIR preprint)
+- [What if we all just submit the transcripts?](https://neurips.cc/virtual/2026/166234) — provenance and auditability for AI-native research (NeurIPS 2026)
+- [Provenrail](https://pypi.org/project/provenrail/) — signed, hash-chained records of AI agent calls; "completeness is never claimed"
+- [Nibtrace](https://wordpress.org/plugins/nibtrace-human-written/) — hash-chained writing sessions in WordPress
+- [Writion](https://writion.co.nz) — third-party development records for creative work
+- [CreditMap (ICML 2026)](https://icml.cc/virtual/2026/73562) and [IBM AI Attribution Toolkit](https://www.research.ibm.com/blog/AI-attribution-toolkit)
+
+Standards and vocabularies: [STM classification of AI use in manuscript preparation (2025)](https://niso.org/niso-io/2025/09/stm-releases-recommendations-classification-ai-use-manuscript-preparation), [CRediT](https://credit.niso.org/), [C2PA 2.2](https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html), [IPTC Digital Source Type](https://cv.iptc.org/newscodes/digitalsourcetype/), [ICMJE AI recommendations](https://icmje.acponline.org/recommendations/browse/artificial-intelligence/).
+
+Missing something? Please open an issue.
+
 ## Dogfooding
 
 This project records its own human–AI collaboration with its own method. Session summaries are in `logs/`; filtered raw transcripts are sealed into `ledger/`. Anyone is invited to review the contribution assessments against the transcripts and propose corrections via issues.
