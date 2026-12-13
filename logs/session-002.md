@@ -18,6 +18,7 @@
 | Contribution mapper v0.1 | Selected the task | Designed and wrote `tools/contribution_mapper.py`: paragraph matching, origins, record and statement drafting, record checks; switched from 5-word shingles to sequence alignment after a reworded paragraph scored too low | Led |
 | Zenodo preparation | Selected the task | Wrote `CITATION.cff`, `.zenodo.json` and `docs/RELEASE.md` with placeholders the author must fill in | Led |
 | Documentation | — | Updated README, HANDOFF and this log | Led |
+| Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded
 
@@ -26,4 +27,4 @@
 - STM categories apply to manuscript preparation only (`phase: manuscript`). STM category 9 (AI output presented as original data) is flagged by `check`.
 - In a C2PA manifest, embed the contribution record's hash by default rather than the full record.
 
-The decisions above were made by the AI while carrying out the work. The author has not yet reviewed them.
+The AI proposed the first four decisions while doing the work. The author reviewed them the same day and approved each one as recommended: STM+CRediT vocabulary, "no record" ≠ human authorship, hash-only C2PA embedding, humans-only creators. The AI wrote the explanations and the recommended options, so the approval was given on the AI's framing.

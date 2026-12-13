@@ -19,12 +19,12 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - Known related work to collaborate with: cowriting-editor, AI Provenance Passport (JMIR), NeurIPS 2026 "submit the transcripts" paper, Provenrail, Nibtrace, Writion, CreditMap.
 - Dogfooding: this project records its own human–AI contributions. Assessments stay **open for community review**; the author does not finalize them.
 
-## Decisions in session 002 (2026-12-13; proposed by the AI while doing the work, not yet reviewed by the author)
+## Decisions in session 002 (2026-12-13; proposed by the AI, approved by the author the same day)
 
 - Contribution schema **v0.2** is current: STM's 9 manuscript-preparation categories (`stm_category`, manuscript phase only), CRediT roles as a task vocabulary only (an AI is never an author), `phase`, paragraph hashes, evidence that points to sealed messages, `evidence_grade`, `disputed_by`. v0.1 is kept for reference.
 - Contribution mapper output is always a **draft proposed by `system`**. Paragraph origins: `ai_verbatim`, `ai_revised`, `ai_influenced`, `human_text` and `no_record`. `no_record` is never evidence of human authorship.
 - C2PA: custom assertion `org.auctora.contribution` (label provisional until there is a domain), embedding the record's hash by default; AI drafting sets `digitalSourceType` to `compositeWithTrainedAlgorithmicMedia`.
-- Claude Code tool results are recorded with role `tool`, never `user`.
+- Claude Code tool results are recorded with role `tool`, never `user` (bug fix; not put to the author as a decision).
 - Zenodo/CFF creators list humans only, and AI contribution is stated in the description and in `logs/`.
 
 ## Repository map
@@ -52,13 +52,13 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - [ ] Month end: export, extract sessions 001–002, seal into `ledger/` (raises them to grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
-- [ ] **Author:** review the session-002 decisions above (schema v0.2, mapper semantics, C2PA label)
 - [ ] **Author:** fill in name/ORCID in `CITATION.cff` and `.zenodo.json`; decide whether to export the proposal into `docs/`; follow `docs/RELEASE.md` to mint a DOI
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B)
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] Recruit 5–10 pilot users; apply for Anthropic AI for Science credits
 - [ ] Contact Partnership on AI and C2PA (CAWG) with prototype, assertion draft and pilot data
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
+- [x] Author review of session-002 decisions (all four approved as proposed)
 - [x] Contribution mapper v0 (session 002)
 - [x] Align contribution schema with STM's 9 categories and a C2PA assertion draft (session 002)
 - [x] Tests and CI (session 002)
