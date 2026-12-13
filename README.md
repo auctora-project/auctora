@@ -76,6 +76,8 @@ Auctora builds on, and hopes to collaborate with:
 - [Provenrail](https://pypi.org/project/provenrail/) — signed, hash-chained records of AI agent calls; "completeness is never claimed"
 - [Nibtrace](https://wordpress.org/plugins/nibtrace-human-written/) — hash-chained writing sessions in WordPress
 - [Writion](https://writion.co.nz) — third-party development records for creative work
+- [Skeleton Draft](https://www.producthunt.com/p/skeleton-draft/writers-shouldn-t-have-to-prove-they-re-human) — writing app that exports an authorship document comparing user-authored and AI-assisted material
+- [Emboss in Ellipsus](https://help.ellipsus.com/article/emboss) — opt-in writing history; explicitly not an AI detector
 - [CreditMap (ICML 2026)](https://icml.cc/virtual/2026/73562) and [IBM AI Attribution Toolkit](https://www.research.ibm.com/blog/AI-attribution-toolkit)
 
 Standards and vocabularies: [STM classification of AI use in manuscript preparation (2025)](https://niso.org/niso-io/2025/09/stm-releases-recommendations-classification-ai-use-manuscript-preparation), [CRediT](https://credit.niso.org/), [C2PA 2.2](https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html), [IPTC Digital Source Type](https://cv.iptc.org/newscodes/digitalsourcetype/), [ICMJE AI recommendations](https://icmje.acponline.org/recommendations/browse/artificial-intelligence/).

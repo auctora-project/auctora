@@ -36,8 +36,9 @@ Closely related efforts we intend to build on and collaborate with, not compete 
 - **cowriting-editor** (open source): an editor that keeps a hashed log of AI use and is adding import of ChatGPT and Claude.ai exports into its disclosures ([GitHub](https://github.com/dozwa/cowriting-editor/issues/4)).
 - **AI Provenance Passport**: a proposed machine-readable, versioned, risk-proportionate AI record for scientific publishing ([JMIR preprint](https://preprints.jmir.org/preprint/107161)).
 - **"What if we all just submit the transcripts?"**: a NeurIPS 2026 paper on provenance and auditability for AI-native research ([NeurIPS](https://neurips.cc/virtual/2026/166234)).
-- **Writing-process records outside academia**: Nibtrace (hash-chained writing sessions in WordPress) and Writion (third-party development records for creative work).
-- **Agent audit trails**: Provenrail (signed, hash-chained records of AI agent calls), whose stated principle "completeness is never claimed" matches ours.
+- **Writing-process records outside academia**: Nibtrace (hash-chained writing sessions in WordPress) and Writion (third-party development records for creative work) ([Nibtrace](https://wordpress.org/plugins/nibtrace-human-written/), [Writion](https://writion.co.nz)).
+- **Writing-app authorship records**: [Skeleton Draft](https://www.producthunt.com/p/skeleton-draft/writers-shouldn-t-have-to-prove-they-re-human) records every AI action and can export an authorship document comparing user-authored and AI-assisted material; [Emboss in Ellipsus](https://help.ellipsus.com/article/emboss) shares an opt-in writing history and states plainly that it is not an AI detector.
+- **Agent audit trails**: Provenrail (signed, hash-chained records of AI agent calls), whose stated principle "completeness is never claimed" matches ours ([Provenrail](https://pypi.org/project/provenrail/)).
 
 Our specific contribution is the combination: cross-tool conversation logs, section-level mapping to manuscripts, explicit verification grades, and a path to a C2PA-aligned standard.
 
@@ -216,3 +217,14 @@ The author approved the four design decisions as recommended, on explanations an
 - [C2PA — OpenAI joins steering committee](https://c2pa.org/openai-joins-c2pa-steering-committee/)
 - [OpenAI — Advancing content provenance](https://openai.com/index/advancing-content-provenance)
 - [BMJ Group — openRxiv launch](https://bmjgroup.com/openrxiv-launch-to-sustain-and-expand-preprint-sharing-in-life-and-health-sciences/)
+- [cowriting-editor — import of ChatGPT and Claude.ai exports (GitHub issue)](https://github.com/dozwa/cowriting-editor/issues/4)
+- [AI Provenance Passport (JMIR preprint)](https://preprints.jmir.org/preprint/107161)
+- [What if we all just submit the transcripts? (NeurIPS 2026)](https://neurips.cc/virtual/2026/166234)
+- [Provenrail — signed, hash-chained records of AI agent calls](https://pypi.org/project/provenrail/)
+- [Nibtrace — Human-Written Proof of Authorship (WordPress plugin)](https://wordpress.org/plugins/nibtrace-human-written/)
+- [Writion — creative provenance records](https://writion.co.nz)
+- [CRediT — Contributor Roles Taxonomy (ANSI/NISO Z39.104-2022)](https://credit.niso.org/)
+- [C2PA Technical Specification 2.2](https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html)
+- [IPTC Digital Source Type vocabulary](https://cv.iptc.org/newscodes/digitalsourcetype/)
+- [Skeleton Draft — Writers shouldn't have to prove they're human](https://www.producthunt.com/p/skeleton-draft/writers-shouldn-t-have-to-prove-they-re-human)
+- [Ellipsus — Emboss](https://help.ellipsus.com/article/emboss)
