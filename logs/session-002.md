@@ -1,0 +1,29 @@
+# Session 002 — 2026-12-13
+
+- Tool: Claude (claude.ai, with a cloud workspace and GitHub push access), model Claude Opus 5.5
+- Raw transcript: **pending**. This is a claude.ai conversation; extract it at month end with the session-001 batch (`--title-contains auctora`), filter, and seal into `ledger/`. The chat should be titled "Auctora — session 002" for the batch to find it.
+- Record grade: D (this AI-written summary) → C once the transcript is sealed
+- Status: **open for community review.** The author has deliberately not finalized this assessment. Compare it with the transcript and open an issue if you disagree.
+
+## Contribution matrix
+
+| Task | Author | AI | AI role |
+|---|---|---|---|
+| Session setup | Asked to connect and clone the repository, read the handoff, and follow the session conventions | Connected the repo, read HANDOFF and session 001, summarised state and next steps | Assisted |
+| Choosing the work | Gave the goal "continue"; picked all four options offered (mapper, schema v0.2, tests, Zenodo prep) | Proposed the four options from the next-steps list and recommended the mapper | Shared |
+| Tests and CI | Selected the task | Found that session 001's tests were not in the repository; wrote 37 pytest tests and a GitHub Actions workflow | Led |
+| Bug fix: tool output counted as human | — | Found and fixed it: Claude Code stores tool results as `user` records, so the capture hook would have credited tool output to the human; these are now labelled `tool` | Led |
+| Contribution schema v0.2 | Selected the task | Looked up STM's nine categories (2025); added STM categories, CRediT roles, phase, paragraph hashes, ledger-linked evidence, evidence grade, disputed_by | Led |
+| C2PA assertion draft | Selected the task (as part of v0.2) | Drafted `spec/c2pa-assertion-draft.md` (custom `org.auctora.contribution` assertion; label provisional) and an unsigned generator | Led |
+| Contribution mapper v0.1 | Selected the task | Designed and wrote `tools/contribution_mapper.py`: paragraph matching, origins, record and statement drafting, record checks; switched from 5-word shingles to sequence alignment after a reworded paragraph scored too low | Led |
+| Zenodo preparation | Selected the task | Wrote `CITATION.cff`, `.zenodo.json` and `docs/RELEASE.md` with placeholders the author must fill in | Led |
+| Documentation | — | Updated README, HANDOFF and this log | Led |
+
+## Decisions recorded
+
+- Mapper output is always a draft proposed by `system`; "no matching record" must never be read as human authorship.
+- CRediT roles describe tasks only; using them for an AI does not make it an author. Zenodo/CFF creators list humans only, and the AI contribution goes in the description.
+- STM categories apply to manuscript preparation only (`phase: manuscript`). STM category 9 (AI output presented as original data) is flagged by `check`.
+- In a C2PA manifest, embed the contribution record's hash by default rather than the full record.
+
+The decisions above were made by the AI while carrying out the work. The author has not yet reviewed them.

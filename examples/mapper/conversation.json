@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.2",
+  "project_id": "example-paper",
+  "source": {
+    "tool": "Claude",
+    "model": "claude-opus-5-5",
+    "conversation_title": "Example: methods and discussion",
+    "exported_at": "2026-12-13T17:30:00+09:00"
+  },
+  "processing": {
+    "filtered_by": "script",
+    "capture": "export",
+    "prompt_version": "extract-0.2",
+    "part": 1,
+    "total_parts": 1
+  },
+  "messages": [
+    {
+      "index": 1,
+      "role": "user",
+      "timestamp": "2026-12-01T09:00:00+09:00",
+      "redactions": {},
+      "content": "Here is my own introduction paragraph, please check it: Shift work is common in manufacturing, and its effects on sleep and metabolic health are well documented in large cohorts across several countries."
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "timestamp": "2026-12-01T09:00:20+09:00",
+      "redactions": {},
+      "content": "Your paragraph reads well: Shift work is common in manufacturing, and its effects on sleep and metabolic health are well documented in large cohorts across several countries. I would keep it as is."
+    },
+    {
+      "index": 3,
+      "role": "user",
+      "timestamp": "2026-12-01T09:02:00+09:00",
+      "redactions": {},
+      "content": "Draft the sampling paragraph for the methods section."
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "timestamp": "2026-12-01T09:02:30+09:00",
+      "redactions": {},
+      "content": "Participants were recruited consecutively from an occupational health screening program between March and August, and all workers aged 20 to 65 who completed the questionnaire were eligible for inclusion in the analysis."
+    },
+    {
+      "index": 5,
+      "role": "user",
+      "timestamp": "2026-12-01T09:10:00+09:00",
+      "redactions": {},
+      "content": "Now suggest a limitations paragraph."
+    },
+    {
+      "index": 6,
+      "role": "assistant",
+      "timestamp": "2026-12-01T09:10:40+09:00",
+      "redactions": {},
+      "content": "This study has several limitations. Because the design was cross-sectional, causal relationships between shift schedules and outcomes cannot be established, and self-reported sleep duration may be subject to recall bias."
+    }
+  ],
+  "redaction_summary": {},
+  "notes": "Synthetic example for the contribution mapper. No real data."
+}

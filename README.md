@@ -2,12 +2,13 @@
 
 Open, field-agnostic records of who did what — human or AI — in research papers, built from the actual AI conversation logs.
 
-**Status:** early prototype (v0.2). Proposal and discussion: see `docs/links.md`.
+**Status:** early prototype (v0.2). Release steps for a Zenodo DOI: `docs/RELEASE.md`. Proposal and discussion: see `docs/links.md`.
 
 ## What works today
 
 - `spec/upload-v0.2.schema.json` — the upload format for one filtered conversation.
-- `spec/contribution-v0.1.schema.json` — the contribution record: any mix of humans and AI models/agents, AI-to-AI relations (built on, revised, reviewed, verified, delegated), and a `human_oversight` level that can be `none` for fully AI-produced work.
+- `spec/contribution-v0.2.schema.json` — the contribution record: any mix of humans and AI models/agents, AI-to-AI relations (built on, revised, reviewed, verified, delegated), and a `human_oversight` level that can be `none` for fully AI-produced work. v0.2 adds STM's nine manuscript-preparation categories, CRediT roles, a research/manuscript phase, paragraph references and evidence that points into the sealed ledger. (v0.1 is kept for reference.)
+- `spec/c2pa-assertion-draft.md` — draft of how a contribution record travels inside a manuscript's C2PA Content Credentials.
 - `prompts/filter-v0.2.md` — a prompt you run in your own AI to mask patient data, third-party data, secrets and confidential material, and produce an upload.
 - `tools/extract_claude_export.py` — pulls ONE conversation out of a Claude data export on your own computer (the rest of the export never leaves it), masks emails, phone numbers, ID numbers and API keys, and writes an upload file.
 - `tools/auctora.py` — a small CLI:
@@ -15,11 +16,32 @@ Open, field-agnostic records of who did what — human or AI — in research pap
   - `seal` stores the upload by its SHA-256 hash and appends hash-chained entries (one per conversation, one per message) to `ledger/ledger.jsonl`, then writes the chain head to `ledger/HEAD.txt`.
   - `verify` recomputes the whole chain and every stored object; any edit, deletion or reordering is reported.
 
+- `tools/contribution_mapper.py` — links manuscript paragraphs to sealed messages and drafts a contribution record, a paragraph matrix and an AI-use statement (see below).
+
 ```bash
 pip install jsonschema
 python tools/auctora.py validate examples/sample-upload.json
 python tools/auctora.py seal examples/sample-upload.json --ledger /tmp/demo
 python tools/auctora.py verify --ledger /tmp/demo
+```
+
+### Contribution mapper (v0.1)
+
+```bash
+python tools/auctora.py seal examples/mapper/conversation.json --ledger /tmp/demo2
+python tools/contribution_mapper.py map examples/mapper/manuscript.md --ledger /tmp/demo2 --out /tmp/mapping.json
+python tools/contribution_mapper.py report /tmp/mapping.json --human-oversight full --out-dir /tmp/report
+python tools/contribution_mapper.py check /tmp/report/contribution.json
+python tools/contribution_mapper.py c2pa /tmp/report/contribution.json --out /tmp/assertion.json
+```
+
+Each paragraph is labelled *nearly verbatim AI text*, *AI text revised afterwards*, *partly based on AI text*, *the author's own text* or *no matching record*. "No matching record" is never treated as proof of human authorship. Every line the mapper writes is proposed by `system` and stays a draft until the authors confirm it.
+
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
 ```
 
 Anchor the head with an external timestamp so the history cannot be rewritten later, for example with [OpenTimestamps](https://opentimestamps.org): `ots stamp ledger/HEAD.txt`.

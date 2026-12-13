@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use Auctora, please cite it as below."
+title: "Auctora: verifiable records of human and AI contributions to research papers"
+type: software
+# TODO(author): replace the placeholder with your name (and ORCID) before the first release.
+authors:
+  - family-names: "AUTHOR_FAMILY_NAME"
+    given-names: "AUTHOR_GIVEN_NAMES"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/auctora-project/auctora"
+license: Apache-2.0
+version: "0.2.0"
+date-released: "2026-12-31"
+keywords:
+  - AI disclosure
+  - research integrity
+  - provenance
+  - contribution
+  - C2PA
+  - CRediT
+abstract: >-
+  Auctora turns real AI conversation logs into a verifiable record of who did
+  what in a research paper, humans and AI models or agents alike. Conversations
+  are masked, sealed into an append-only hash-chained ledger and anchored with
+  external timestamps; a contribution mapper links manuscript paragraphs to the
+  sealed messages and drafts a contribution record and disclosure statement.
+  Principle: transparency, not detection. Sealing proves records were not
+  changed; it does not prove they are complete. The specification and
+  prototype were drafted largely by Claude (Anthropic) at the author's
+  direction; see logs/ for the contribution record of each session.

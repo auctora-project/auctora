@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Tests for the Claude export extractor and the Claude Code capture hook."""
+import json
+import subprocess
+import sys
+import zipfile
+
+import auctora
+import claude_code_capture as cc
+import extract_claude_export as ex
+
+
+def conv(uuid, name, updated, texts):
+    return {
+        "uuid": uuid, "name": name, "updated_at": updated, "created_at": updated,
+        "chat_messages": [
+            {"sender": "human" if i % 2 == 0 else "assistant",
+             "created_at": f"{updated[:10]}T09:00:0{i}Z",
+             "content": [{"type": "text", "text": t}]}
+            for i, t in enumerate(texts)
+        ],
+    }
+
+
+EXPORT = [
+    conv("aaa", "Auctora — session 001", "2026-12-13T10:00:00Z",
+         ["Write to me at me@example.com", "Sure."]),
+    conv("bbb", "Auctora — session 002", "2026-12-20T10:00:00Z",
+         ["Key sk-abcdefghijklmnopqrstuv", "Noted."]),
+    conv("ccc", "Unrelated chat", "2026-12-14T10:00:00Z", ["hi", "hello"]),
+]
+
+
+def test_mask_counts():
+    text, counts = ex.mask("a@b.co, 010-1234-5678, 900101-1234567, ghp_" + "x" * 32)
+    assert counts == {"CONTACT": 2, "PATIENT_ID": 1, "SECRET": 1}
+    assert "@" not in text and "ghp_" not in text
+
+
+def test_build_upload_is_valid():
+    upload = ex.build_upload(EXPORT[0], "auctora", "claude-opus-5-5")
+    assert auctora.validate(upload) == []
+    assert upload["messages"][0]["content"] == "Write to me at [CONTACT]"
+    assert upload["redaction_summary"] == {"CONTACT": 1}
+    assert auctora.grade_for(upload["processing"]) == "C"
+
+
+def _run_extract(root, *args):
+    return subprocess.run([sys.executable, str(root / "tools" / "extract_claude_export.py"), *args],
+                          capture_output=True, text=True)
+
+
+def test_extract_from_zip_single(root, tmp_path):
+    z = tmp_path / "export.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("data/conversations.json", json.dumps(EXPORT))
+    out = tmp_path / "one.json"
+    r = _run_extract(root, str(z), "--conversation", "bbb", "--project", "auctora", "--out", str(out))
+    assert r.returncode == 0, r.stdout + r.stderr
+    upload = json.loads(out.read_text())
+    assert upload["source"]["conversation_id"] == "bbb"
+    assert "[SECRET]" in upload["messages"][0]["content"]
+
+
+def test_extract_batch_by_title_and_date(root, tmp_path):
+    src = tmp_path / "conversations.json"
+    src.write_text(json.dumps(EXPORT))
+    out_dir = tmp_path / "uploads"
+    r = _run_extract(root, str(src), "--title-contains", "auctora", "--since", "2026-12-15",
+                     "--project", "auctora", "--out-dir", str(out_dir))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert sorted(p.name for p in out_dir.iterdir()) == ["bbb.json"]
+
+
+def test_extract_multiple_needs_out_dir(root, tmp_path):
+    src = tmp_path / "conversations.json"
+    src.write_text(json.dumps(EXPORT))
+    r = _run_extract(root, str(src), "--title-contains", "auctora", "--project", "x",
+                     "--out", str(tmp_path / "o.json"))
+    assert r.returncode == 1 and "use --out-dir" in r.stdout
+
+
+def test_capture_transcript(tmp_path):
+    records = [
+        {"type": "summary", "summary": "ignored"},
+        {"type": "user", "timestamp": "2026-12-13T10:00:00Z",
+         "message": {"role": "user", "content": "Add tests. My mail is x@y.org"}},
+        {"type": "assistant", "timestamp": "2026-12-13T10:00:05Z",
+         "message": {"model": "claude-opus-5-5", "content": [
+             {"type": "text", "text": "Running pytest."},
+             {"type": "tool_use", "name": "Bash", "input": {"command": "pytest"}}]}},
+        {"type": "user", "timestamp": "2026-12-13T10:00:09Z",
+         "message": {"role": "user", "content": [
+             {"type": "tool_result", "content": [{"type": "text", "text": "3 passed"}]}]}},
+    ]
+    path = tmp_path / "session.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in records) + "\nnot json\n")
+    upload = cc.transcript_to_upload(path, "sess-1", "auctora")
+    assert [m["role"] for m in upload["messages"]] == ["user", "assistant", "tool"]
+    assert upload["source"]["model"] == "claude-opus-5-5"
+    assert "[CONTACT]" in upload["messages"][0]["content"]
+    assert "[tool call: Bash]" in upload["messages"][1]["content"]
+    assert "3 passed" in upload["messages"][2]["content"]
+    assert auctora.validate(upload) == []
+    assert auctora.grade_for(upload["processing"]) == "B"
+
+
+def test_record_role():
+    assert cc.record_role("assistant", []) == "assistant"
+    assert cc.record_role("user", "hello") == "user"
+    assert cc.record_role("user", [{"type": "text", "text": "hi"}]) == "user"
+    assert cc.record_role("user", [{"type": "tool_result", "content": "ok"}]) == "tool"

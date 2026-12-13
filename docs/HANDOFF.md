@@ -19,13 +19,24 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - Known related work to collaborate with: cowriting-editor, AI Provenance Passport (JMIR), NeurIPS 2026 "submit the transcripts" paper, Provenrail, Nibtrace, Writion, CreditMap.
 - Dogfooding: this project records its own human–AI contributions. Assessments stay **open for community review**; the author does not finalize them.
 
+## Decisions in session 002 (2026-12-13; proposed by the AI while doing the work, not yet reviewed by the author)
+
+- Contribution schema **v0.2** is current: STM's 9 manuscript-preparation categories (`stm_category`, manuscript phase only), CRediT roles as a task vocabulary only (an AI is never an author), `phase`, paragraph hashes, evidence that points to sealed messages, `evidence_grade`, `disputed_by`. v0.1 is kept for reference.
+- Contribution mapper output is always a **draft proposed by `system`**. Paragraph origins: `ai_verbatim`, `ai_revised`, `ai_influenced`, `human_text` and `no_record`. `no_record` is never evidence of human authorship.
+- C2PA: custom assertion `org.auctora.contribution` (label provisional until there is a domain), embedding the record's hash by default; AI drafting sets `digitalSourceType` to `compositeWithTrainedAlgorithmicMedia`.
+- Claude Code tool results are recorded with role `tool`, never `user`.
+- Zenodo/CFF creators list humans only, and AI contribution is stated in the description and in `logs/`.
+
 ## Repository map
 
-- `spec/` — upload schema v0.2, contribution schema v0.1
+- `spec/` — upload schema v0.2, contribution schema v0.2 (v0.1 kept), C2PA assertion draft
 - `prompts/filter-v0.2.md` — masking prompt for a user's own AI
 - `tools/auctora.py` — validate / seal / verify
 - `tools/extract_claude_export.py` — extract one or many conversations from a Claude export locally
 - `tools/claude_code_capture.py` + `.claude/settings.json` — auto-seal Claude Code sessions at SessionEnd
+- `tools/contribution_mapper.py` — map / report / check / c2pa (manuscript paragraphs ↔ sealed messages)
+- `tests/` (pytest, 37 tests) and `.github/workflows/tests.yml` (CI)
+- `CITATION.cff`, `.zenodo.json`, `docs/RELEASE.md` — DOI release prep
 - `logs/` — per-session contribution summaries; `ledger/` — sealed records
 
 ## Session conventions
@@ -34,15 +45,20 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 2. Name claude.ai chats "Auctora — …" so monthly batch extraction can find them.
 3. At session end, write `logs/session-NNN.md` (task | author | AI | AI role) and update this file's "Decisions" and "Next steps".
 4. Commit as `Claude (AI, Auctora session NNN) <noreply@anthropic.com>` and say in the message that it was written at the author's direction.
-5. Pending raw transcripts: session 001 = claude.ai conversation `9a4deb2b-b83d-40cb-896c-fb792ce52bb9` (extract at month end with `--conversation`).
+5. Pending raw transcripts: session 001 = claude.ai conversation `9a4deb2b-b83d-40cb-896c-fb792ce52bb9` (extract at month end with `--conversation`); session 002 = the claude.ai chat titled "Auctora — session 002" (picked up by `--title-contains auctora`).
+6. Run `pytest -q` before committing.
 
 ## Next steps
 
-- [ ] Month end: export, extract session 001, seal into `ledger/` (raises it to grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
+- [ ] Month end: export, extract sessions 001–002, seal into `ledger/` (raises them to grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
+- [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
+- [ ] **Author:** review the session-002 decisions above (schema v0.2, mapper semantics, C2PA label)
+- [ ] **Author:** fill in name/ORCID in `CITATION.cff` and `.zenodo.json`; decide whether to export the proposal into `docs/`; follow `docs/RELEASE.md` to mint a DOI
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B)
-- [ ] Contribution mapper v0: link manuscript paragraphs to sealed messages; produce the matrix and a disclosure statement
-- [ ] Align contribution schema with STM's 9 categories and a C2PA assertion draft (v0.2)
-- [ ] Publish proposal + spec on Zenodo for a DOI
+- [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] Recruit 5–10 pilot users; apply for Anthropic AI for Science credits
-- [ ] Contact Partnership on AI and C2PA with prototype and pilot data
+- [ ] Contact Partnership on AI and C2PA (CAWG) with prototype, assertion draft and pilot data
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
+- [x] Contribution mapper v0 (session 002)
+- [x] Align contribution schema with STM's 9 categories and a C2PA assertion draft (session 002)
+- [x] Tests and CI (session 002)

@@ -196,42 +196,48 @@ def cmd_seal(args) -> int:
     return 0
 
 
-def cmd_verify(args) -> int:
-    ledger_dir = Path(args.ledger)
+def verify_ledger(ledger_dir: Path):
+    """Recompute the chain and every stored object.
+    Returns (ok, problems, head, entry_count)."""
     entries = read_ledger(ledger_dir)
     if not entries:
-        print("Ledger is empty")
-        return 1
+        return False, ["Ledger is empty"], None, 0
     prev = GENESIS
-    ok = True
+    problems = []
     contents = {}
     for e in entries:
         body = {k: v for k, v in e.items() if k != "entry_hash"}
         if e["prev_hash"] != prev or sha256(canonical(body)) != e["entry_hash"]:
-            print(f"BROKEN at seq {e['seq']}")
-            ok = False
+            problems.append(f"BROKEN at seq {e['seq']}")
             break
         prev = e["entry_hash"]
         h = e.get("object_hash")
         if e["type"] == "conversation":
             path = ledger_dir / "objects" / f"{h}.json"
             if not path.exists() or sha256(path.read_bytes()) != h:
-                print(f"Object missing or altered: {h}")
-                ok = False
+                problems.append(f"Object missing or altered: {h}")
                 continue
             contents[h] = {m["index"]: m["content"]
                            for m in load_json(path)["messages"]}
         elif e["type"] == "message" and h in contents:
             text = contents[h].get(e["index"])
             if text is None or sha256(text.encode("utf-8")) != e["content_hash"]:
-                print(f"Message {e['index']} of {h[:12]} does not match")
-                ok = False
+                problems.append(f"Message {e['index']} of {h[:12]} does not match")
     head_file = ledger_dir / "HEAD.txt"
     if head_file.exists() and head_file.read_text().split()[0] != prev:
-        print("HEAD.txt does not match the last entry")
-        ok = False
+        problems.append("HEAD.txt does not match the last entry")
+    return not problems, problems, prev, len(entries)
+
+
+def cmd_verify(args) -> int:
+    ok, problems, head, count = verify_ledger(Path(args.ledger))
+    if count == 0:
+        print("Ledger is empty")
+        return 1
+    for p in problems:
+        print(p)
     print("OK: chain and objects intact" if ok else "FAILED")
-    print("Head:", prev, f"({len(entries)} entries)")
+    print("Head:", head, f"({count} entries)")
     return 0 if ok else 1
 
 

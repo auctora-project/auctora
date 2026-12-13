@@ -41,6 +41,17 @@ def block_text(content) -> str:
     return "\n\n".join(parts)
 
 
+def record_role(rec_type: str, content) -> str:
+    """Claude Code stores tool results as 'user' records. Label them 'tool' so
+    that tool output is never counted as a human contribution."""
+    if rec_type == "assistant":
+        return "assistant"
+    if isinstance(content, list) and content and all(
+            isinstance(c, dict) and c.get("type") == "tool_result" for c in content):
+        return "tool"
+    return "user"
+
+
 def transcript_to_upload(path: Path, session_id: str, project: str) -> dict:
     messages, total, model = [], {}, ""
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -60,7 +71,7 @@ def transcript_to_upload(path: Path, session_id: str, project: str) -> dict:
             total[k] = total.get(k, 0) + v
         messages.append({
             "index": len(messages) + 1,
-            "role": "user" if rec["type"] == "user" else "assistant",
+            "role": record_role(rec["type"], msg.get("content")),
             "timestamp": rec.get("timestamp"),
             "content": text,
             "redactions": counts,
