@@ -8,9 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0004-4982-1886"
 repository-code: "https://github.com/auctora-project/auctora"
 license: Apache-2.0
-version: "0.2.0"
-doi: "10.5281/zenodo.25151874"
-date-released: "2026-12-13"
+version: "0.2.1"
+date-released: "2026-12-14"
 keywords:
   - AI disclosure
   - research integrity

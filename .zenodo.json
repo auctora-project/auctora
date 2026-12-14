@@ -1,7 +1,7 @@
 {
-  "title": "Auctora: verifiable records of human and AI contributions to research papers (prototype v0.2)",
+  "title": "Auctora: verifiable records of human and AI contributions to research papers (prototype v0.2.1)",
   "upload_type": "software",
-  "description": "<p>Auctora turns real AI conversation logs into a verifiable record of who did what in a research paper, humans and AI models or agents alike. This release contains the upload schema v0.2, the contribution schema v0.2 (aligned with STM's 2025 classification of AI use in manuscript preparation and CRediT), a draft C2PA assertion, a masking prompt, and a Python prototype to validate, seal and verify records and to map manuscript paragraphs to sealed messages.</p><p>Principle: transparency, not detection. Sealing proves records were not changed after capture; it does not prove they are complete.</p><p>AI contribution: the specification, code and documents were drafted largely by Claude (Anthropic, claude-opus-5-5) at the author's direction. Per-session contribution records are in <code>logs/</code> and are open for community review.</p>",
+  "description": "<p>Auctora turns real AI conversation logs into a verifiable record of who did what in a research paper, humans and AI models or agents alike. This release contains the upload schema v0.2, the contribution schema v0.2 (aligned with STM's 2025 classification of AI use in manuscript preparation and CRediT), a draft C2PA assertion, a masking prompt, and a Python prototype to validate, seal and verify records and to map manuscript paragraphs to sealed messages. Sealed conversations can be encrypted and kept private, with verifiable disclosure of chosen messages.</p><p>Principle: transparency, not detection. Sealing proves records were not changed after capture; it does not prove they are complete.</p><p>AI contribution: the specification, code and documents were drafted largely by Claude (Anthropic, claude-opus-5-5) at the author's direction. Per-session contribution records are in <code>logs/</code> and are open for community review.</p>",
   "creators": [
     {
       "name": "Han, Haeseong",
@@ -18,7 +18,7 @@
     "CRediT",
     "STM"
   ],
-  "version": "0.2.0",
+  "version": "0.2.1",
   "language": "eng",
   "notes": "Specification, prompts and documents are CC BY 4.0 (see LICENSE-docs.md); code is Apache-2.0."
 }

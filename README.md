@@ -4,7 +4,7 @@
 
 Open, field-agnostic records of who did what — human or AI — in research papers, built from the actual AI conversation logs.
 
-**Status:** early prototype, v0.2.0 released on Zenodo (DOI [10.5281/zenodo.25151874](https://doi.org/10.5281/zenodo.25151874)). Release steps: `docs/RELEASE.md`. Proposal and discussion: see `docs/links.md`.
+**Status:** early prototype, v0.2.1. First release v0.2.0 on Zenodo: DOI [10.5281/zenodo.25151874](https://doi.org/10.5281/zenodo.25151874). Changes: `CHANGELOG.md`. Release steps: `docs/RELEASE.md`. Proposal and discussion: see `docs/links.md`.
 
 ## What works today
 
