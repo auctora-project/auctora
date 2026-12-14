@@ -8,7 +8,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - Public proposal (draft for comment): https://claude.ai/artifact/WZAtPvGPHLULz5tA31rp1v
 - Internal planning notes (Korean): https://claude.ai/artifact/1HKtqZbRcCK4ZYCC4m2w6v
-- Release v0.2.0 on Zenodo: DOI 10.5281/zenodo.25151874 (version DOI; add the concept DOI for "all versions" once Zenodo shows it). Repository is public.
+- Zenodo: cite all versions with DOI 10.5281/zenodo.25151873 (concept DOI); v0.2.0 alone = 10.5281/zenodo.25151874. v0.2.1 released 2026-12-14. Repository is public.
 
 ## Decisions so far (session 001, 2026-12-13)
 
@@ -64,9 +64,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Author to confirm: (a) unmasked originals are kept as hashes only and discarded; masked versions are stored encrypted; (b) grade A = native workspace, or real-time capture matched against the official export (session 001 had both definitions)
 - [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
 - [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002 on the author's PC, seal encrypted (`--objects` in the private repo, `--encrypt-to` the author's key; grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
-- [ ] This week: release v0.2.1 (opt-in capture, misconduct warning, related work)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
-- [ ] Find the concept DOI on the Zenodo record and add it to README/CITATION.cff
 - [ ] Rename the proposal doc's file title from "CoAuthorLog proposal…" to Auctora (author to confirm)
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
@@ -76,6 +74,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] February: v0.3 from pilot feedback; short preprint on results
 - [ ] Later: medical/patient-data use (HIPAA review, server-side PHI filtering)
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
+- [x] v0.2.1 released (security fix, encrypted sealing, disclosure); concept DOI 10.5281/zenodo.25151873 in README/CITATION.cff (session 002)
 - [x] Repo made public; v0.2.0 released by the author on GitHub; Zenodo DOI 10.5281/zenodo.25151874 (session 002)
 - [x] Author review of session-002 decisions (all four approved as proposed)
 - [x] Proposal updated to v0.2 (author accepted all six suggested edits) and snapshotted as `docs/proposal-v0.2.md`

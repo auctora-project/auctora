@@ -9,6 +9,7 @@ authors:
 repository-code: "https://github.com/auctora-project/auctora"
 license: Apache-2.0
 version: "0.2.1"
+doi: "10.5281/zenodo.25151873"
 date-released: "2026-12-14"
 keywords:
   - AI disclosure
