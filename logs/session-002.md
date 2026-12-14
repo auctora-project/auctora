@@ -1,4 +1,4 @@
-# Session 002 — 2026-12-13
+# Session 002 — 2026-12-13 to 2026-12-14
 
 - Tool: Claude (claude.ai, with a cloud workspace and GitHub push access), model Claude Opus 5.5
 - Raw transcript: **pending** (session 001's transcript was sealed during this session; this one is sealed after it ends). This is a claude.ai conversation; extract it at month end with the session-001 batch (`--title-contains auctora`), filter, and seal into `ledger/`. The chat should be titled "Auctora — session 002" for the batch to find it.
