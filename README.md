@@ -27,6 +27,33 @@ python tools/auctora.py seal examples/sample-upload.json --ledger /tmp/demo
 python tools/auctora.py verify --ledger /tmp/demo
 ```
 
+### Private by default: encrypted sealing
+
+Full conversations are private by default; the public ledger holds only hashes. Keep the encrypted objects in a private place (for example a private repository), never in this one: `ledger/objects/` and `*.age` are git-ignored.
+
+```bash
+pip install pyrage
+# once: create a key; keep auctora-key.txt secret and back it up in two places
+python -c "import pyrage; k=pyrage.x25519.Identity.generate(); open('auctora-key.txt','w').write(str(k)+'\n'); print(k.to_public())"
+
+python tools/auctora.py seal upload.json --ledger ledger \
+    --objects ../auctora-ledger-private/objects --encrypt-to age1...
+python tools/auctora.py verify --ledger ledger                       # anyone: chain and hashes
+python tools/auctora.py verify --ledger ledger \
+    --objects ../auctora-ledger-private/objects --identity auctora-key.txt   # you: contents too
+```
+
+With encryption, the public ledger keeps only each conversation's tool, model, message roles, timestamps and hashes; titles and ids stay inside the encrypted object.
+
+**Disclosure by choice.** To let others review a contribution, publish the cited messages, or a reviewed whole conversation; `verify` then checks them against the sealed hashes:
+
+```bash
+python tools/auctora.py disclose OBJECT_HASH --messages 4,6 \
+    --objects ../auctora-ledger-private/objects --identity auctora-key.txt
+```
+
+Disclosure cannot be taken back. Review the text for names, organizations and unpublished work first; automatic masking only catches emails, phone numbers, keys and ID numbers.
+
 ### Contribution mapper (v0.1)
 
 ```bash
@@ -52,7 +79,7 @@ Anchor the head with an external timestamp so the history cannot be rewritten la
 
 | Where you work | How it is recorded | Effort | Grade |
 |---|---|---|---|
-| Claude Code on your computer | Opt in: `cp .claude/settings.example.json .claude/settings.local.json`. Then `tools/claude_code_capture.py` runs when a session ends: the local transcript is masked, sealed and committed automatically (`AUCTORA_AUTOPUSH=1` to also push). Off by default, so cloning this repository never records your sessions. | One copy command | B |
+| Claude Code on your computer | Opt in: `cp .claude/settings.example.json .claude/settings.local.json` and set `AUCTORA_ENCRYPT_TO` (your age public key) and `AUCTORA_OBJECTS` (a private folder outside this repository). Then `tools/claude_code_capture.py` runs when a session ends: the local transcript is masked, sealed encrypted, and only the public ledger files are committed (`AUCTORA_AUTOPUSH=1` to also push). Off by default, so cloning this repository never records your sessions. | One copy command | B |
 | claude.ai chats, monthly | Export once a month, then `tools/extract_claude_export.py EXPORT.zip --title-contains auctora --since YYYY-MM-01 --out-dir uploads/` and seal each file. Only matching conversations leave your computer. | ~10 min/month | C |
 | claude.ai chats, per session | Ask Claude to write a contribution summary into `logs/` and commit it | One request | D |
 

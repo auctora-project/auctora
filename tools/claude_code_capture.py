@@ -6,16 +6,24 @@ Claude Code stores each session's transcript as a JSON Lines file on your
 computer. Registered as a SessionEnd hook (opt in by copying
 .claude/settings.example.json to .claude/settings.local.json), this
 script receives the transcript path on stdin when a session ends, converts it
-to an Auctora upload with automatic masking, seals it, and commits the ledger.
+to an Auctora upload with automatic masking, seals it encrypted, and commits
+only the public ledger files (ledger.jsonl and HEAD.txt).
 
 Manual use:  python tools/claude_code_capture.py --transcript PATH.jsonl
-Environment: AUCTORA_PROJECT (default "auctora"), AUCTORA_AUTOPUSH=1 to push.
+Environment (required):
+  AUCTORA_ENCRYPT_TO  age public key (age1...); conversations are encrypted
+  AUCTORA_OBJECTS     private folder for the encrypted objects, outside this
+                      repository (e.g. a clone of a private ledger repository)
+Optional: AUCTORA_PROJECT (default "auctora"), AUCTORA_AUTOPUSH=1 to push.
+Without the two required settings nothing is sealed, so a session is never
+written in plaintext into a repository that may be public.
 """
 import argparse
 import json
 import os
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -115,17 +123,30 @@ def main() -> int:
         print("Auctora: no transcript found, nothing sealed", file=sys.stderr)
         return 0  # never block the user's session
 
+    recipient = os.environ.get("AUCTORA_ENCRYPT_TO", "").strip()
+    objects = os.environ.get("AUCTORA_OBJECTS", "").strip()
+    if not recipient or not objects:
+        print("Auctora: set AUCTORA_ENCRYPT_TO and AUCTORA_OBJECTS to seal sessions; "
+              "nothing sealed", file=sys.stderr)
+        return 0
+    objects_dir = Path(objects).expanduser().resolve()
+    if ROOT in objects_dir.parents or objects_dir == ROOT:
+        print("Auctora: AUCTORA_OBJECTS must be outside this repository; nothing sealed",
+              file=sys.stderr)
+        return 0
+
     upload = transcript_to_upload(transcript, session_id, os.environ.get("AUCTORA_PROJECT", "auctora"))
     if not upload["messages"]:
         return 0
-    inbox = ROOT / "uploads"
-    inbox.mkdir(exist_ok=True)
-    out = inbox / f"claude-code-{session_id}.json"
-    out.write_text(json.dumps(upload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    seal = run([sys.executable, "tools/auctora.py", "seal", str(out), "--force"])
+    with tempfile.TemporaryDirectory() as tmp:  # plaintext never lands in the repository
+        out = Path(tmp) / f"claude-code-{session_id}.json"
+        out.write_text(json.dumps(upload, ensure_ascii=False, indent=2), encoding="utf-8")
+        seal = run([sys.executable, "tools/auctora.py", "seal", str(out), "--force",
+                    "--encrypt-to", recipient, "--objects", str(objects_dir)])
     print(seal.stdout.strip() or seal.stderr.strip(), file=sys.stderr)
-    run(["git", "add", "ledger"])
+    if seal.returncode != 0:
+        return 0
+    run(["git", "add", "ledger/ledger.jsonl", "ledger/HEAD.txt"])
     commit = run(["git", "commit", "-m", f"Seal Claude Code session {session_id[:8]} (auto)"])
     if commit.returncode == 0 and os.environ.get("AUCTORA_AUTOPUSH") == "1":
         run(["git", "push"])

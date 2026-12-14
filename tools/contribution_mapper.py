@@ -99,8 +99,11 @@ def split_manuscript(text: str) -> list:
 
 # --- ledger -----------------------------------------------------------------------
 
-def load_sealed(ledger_dir: Path):
-    """Return (conversations, messages) from a ledger. Messages keep ledger order."""
+def load_sealed(ledger_dir: Path, objects_dir: Path = None, identities=None):
+    """Return (conversations, messages) from a ledger. Messages keep ledger order.
+    Encrypted objects are read from objects_dir with the given age identities;
+    disclosed objects under LEDGER/disclosed are used when present."""
+    objects_dir = objects_dir or ledger_dir / "objects"
     conversations, messages = {}, []
     entry_of = {}
     for e in auctora.read_ledger(ledger_dir):
@@ -114,10 +117,11 @@ def load_sealed(ledger_dir: Path):
         elif e["type"] == "message":
             entry_of[(e["object_hash"], e["index"])] = e["entry_hash"]
     for h, conv in sorted(conversations.items(), key=lambda kv: kv[1]["seq"]):
-        path = ledger_dir / "objects" / f"{h}.json"
-        if not path.exists():
+        data = (auctora.read_object(objects_dir, h, identities)
+                or auctora.read_object(ledger_dir / "disclosed", h))
+        if data is None:
             continue
-        for m in auctora.load_json(path)["messages"]:
+        for m in json.loads(data.decode("utf-8"))["messages"]:
             messages.append({
                 "object_hash": h, "message_index": m["index"], "role": m["role"],
                 "timestamp": m.get("timestamp") or "", "content": m["content"],
@@ -191,12 +195,13 @@ def classify(scores: dict, messages: list):
     return origin, round(best_score, 3), support
 
 
-def build_mapping(manuscript: Path, ledger_dir: Path, project: str, force: bool) -> dict:
-    ok, problems, head, count = auctora.verify_ledger(ledger_dir)
+def build_mapping(manuscript: Path, ledger_dir: Path, project: str, force: bool,
+                  objects_dir: Path = None, identities=None) -> dict:
+    ok, problems, head, count, _notes = auctora.verify_ledger(ledger_dir, objects_dir, identities)
     if not ok and not force:
         raise SystemExit("Ledger did not verify; fix it or pass --force:\n  - "
                          + "\n  - ".join(problems))
-    conversations, messages = load_sealed(ledger_dir)
+    conversations, messages = load_sealed(ledger_dir, objects_dir, identities)
     index = Index(messages)
     raw = manuscript.read_text(encoding="utf-8")
     out_pars = []
@@ -488,6 +493,8 @@ def main(argv=None) -> int:
     m.add_argument("--ledger", default=str(auctora.ROOT / "ledger"))
     m.add_argument("--project", default="")
     m.add_argument("--out", required=True)
+    m.add_argument("--objects", help="folder with the sealed (encrypted) objects")
+    m.add_argument("--identity", help="age secret key file to open encrypted objects")
     m.add_argument("--force", action="store_true", help="map even if the ledger does not verify")
     r = sub.add_parser("report")
     r.add_argument("mapping")
@@ -505,7 +512,9 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
 
     if a.cmd == "map":
-        mapping = build_mapping(Path(a.manuscript), Path(a.ledger), a.project, a.force)
+        ids = auctora.load_identity(Path(a.identity)) if a.identity else None
+        mapping = build_mapping(Path(a.manuscript), Path(a.ledger), a.project, a.force,
+                                Path(a.objects) if a.objects else None, ids)
         write(Path(a.out), json.dumps(mapping, ensure_ascii=False, indent=2) + "\n")
         cnt = counts(mapping)
         print(f"{len(mapping['paragraphs'])} paragraphs: "

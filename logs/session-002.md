@@ -25,6 +25,7 @@
 | Planning | Asked for big phases; said the first timeline was too loose; decided to start with non-sensitive fields and defer medical data | Proposed phases, then a compressed timeline once the author pushed back; pointed out the export need not wait for month end | Shared |
 | Storage decision | Reminded the AI that session 001 chose a database | Confirmed from the session-001 transcript; restored the decision to HANDOFF; noted that public full transcripts would contradict proposal principle 4 | Assisted |
 | Disclosure model | Noticed that hashes-only would stop others reviewing his contribution; approved private-by-default with verifiable disclosure, and public transcripts for this project | Laid out three disclosure levels; edited proposal principle 4; recorded the decision | Shared |
+| Encrypted storage | Chose encrypted private storage over a DB for now after a security review; asked for a step list with links | Threat review; added `--encrypt-to`, `--objects`, `disclose`, key-aware verify and mapper; found and fixed the capture hook committing plaintext objects to the (now public) repo; 10 new tests | Shared |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded

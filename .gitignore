@@ -3,3 +3,7 @@ __pycache__/
 uploads/
 .pytest_cache/
 .claude/settings.local.json
+# Sealed conversations never go in this public repository (see docs/HANDOFF.md)
+ledger/objects/
+*.age
+auctora-key*.txt

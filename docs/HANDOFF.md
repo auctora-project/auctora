@@ -16,6 +16,8 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - Strategy: release openly as an individual first (prototype + proposal), then contact partners. Start in the US, field-agnostic. Position as an AI-contribution extension aligned with **C2PA**; approach via **Partnership on AI**, NISO, STM, preprint servers; AI companies as sponsors with conflict-of-interest safeguards (no controlling sponsor, guaranteed academic/publisher seats, open spec and code). Hand over to a neutral multi-stakeholder body later.
 - **Storage (session 001, restored in session 002 — it had been left out of this file): records go in a database from the start**: append-only tables (no update/delete; corrections are new records), hash chain, daily external timestamp anchor, WORM copy (e.g. S3 Object Lock), per-user encryption with crypto-shredding for deletion requests. Full transcripts are private by default (see Disclosure below). The git `ledger/` tooling is a prototype stand-in; with the repo now public, only transcripts the author has reviewed and chosen to disclose may be committed to it.
 - **Disclosure (author, session 002): private by default, verifiable disclosure by choice.** Levels: hashes only · only the messages a contribution line cites as evidence · a reviewed, masked full transcript. Per-message hashes let anyone check disclosed text against the sealed record. **This project discloses its own transcripts** after the author reviews a list of names/organizations to mask, so its contribution assessments stay open for review (session-001 decision). Proposal principle 4 updated.
+- **Storage now (author, session 002, security review):** until the DB exists, seal **encrypted** (`age`, via `pyrage`) into a separate private repository (`auctora-project/auctora-ledger-private`); the public repo gets `ledger/ledger.jsonl` and `HEAD.txt` only. Unmasked originals stay on the user's PC. The author alone holds the key (backed up in two places; never in a repo, chat or memory). Build the DB with WORM storage when other users arrive (phase 2).
+- **Where processing happens, by phase:** phase 1 = each user's own PC (masking, sealing, encryption; user holds the key) · phase 2 = first masking in the browser, second on the server; per-user server-managed keys with crypto-shredding, optional user-held keys · phase 3 = server (native workspace).
 - Collection phases: (1) user-filtered or script-masked uploads → (2) server-side filtering and real-time capture → (3) native workspace calling models via API. Records stored append-only, hash-chained, timestamp-anchored.
 - Verification grades: A native+matched, B real-time capture, C after-the-fact upload, D self-report/AI summary. Transparency score rewards better capture routes.
 - Multi-AI attribution: each model/agent is its own contributor; relations (built_on, revised, reviewed, verified, rejected, delegated_to); `human_oversight` can be `none`.
@@ -37,14 +39,14 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - `spec/` — upload schema v0.2, contribution schema v0.2 (v0.1 kept), C2PA assertion draft
 - `prompts/filter-v0.2.md` — masking prompt for a user's own AI
-- `tools/auctora.py` — validate / seal / verify
+- `tools/auctora.py` — validate / seal (optionally `--encrypt-to`, `--objects`) / verify (`--identity` to open encrypted objects) / disclose (whole conversation or `--messages`)
 - `tools/extract_claude_export.py` — extract one or many conversations from a Claude export locally
 - `tools/claude_code_capture.py` + `.claude/settings.example.json` — auto-seal Claude Code sessions at SessionEnd (opt in: copy to `.claude/settings.local.json`; off by default so clones are never recorded)
 - `tools/contribution_mapper.py` — map / report / check / c2pa (manuscript paragraphs ↔ sealed messages)
-- `tests/` (pytest, 37 tests) and `.github/workflows/tests.yml` (CI)
+- `tests/` (pytest, 47 tests) and `.github/workflows/tests.yml` (CI)
 - `CITATION.cff`, `.zenodo.json`, `docs/RELEASE.md` — DOI release prep
 - `docs/proposal-v0.2.md` — snapshot of the public proposal for the release
-- `logs/` — per-session contribution summaries; `ledger/` — sealed records
+- `logs/` — per-session contribution summaries; `ledger/` — public ledger (hashes) and `ledger/disclosed/` (texts the author chose to publish); `ledger/objects/` is git-ignored
 
 ## Session conventions
 
@@ -58,10 +60,10 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 ## Next steps
 
-- [ ] Author to choose: build the append-only DB now, or seal into a separate private repository until the DB exists. The public repo gets hashes, plus transcripts the author has reviewed and chosen to disclose
+- [ ] **Author:** create private repo `auctora-ledger-private`; restrict visibility changes to Owners; generate an age key, back it up twice, send the public key (`age1...`)
 - [ ] Author to confirm: (a) unmasked originals are kept as hashes only and discarded; masked versions are stored encrypted; (b) grade A = native workspace, or real-time capture matched against the official export (session 001 had both definitions)
 - [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
-- [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002, seal into `ledger/` (grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
+- [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002 on the author's PC, seal encrypted (`--objects` in the private repo, `--encrypt-to` the author's key; grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
 - [ ] This week: release v0.2.1 (opt-in capture, misconduct warning, related work)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
 - [ ] Find the concept DOI on the Zenodo record and add it to README/CITATION.cff
