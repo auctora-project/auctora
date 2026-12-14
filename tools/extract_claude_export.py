@@ -32,12 +32,39 @@ MASKS = [
 ]
 
 
+def _as_conversations(data, where: str) -> list:
+    """Accept a list of conversations, or an object holding one under
+    "conversations". Anything else (e.g. an export manifest) is refused."""
+    if isinstance(data, dict) and isinstance(data.get("conversations"), list):
+        data = data["conversations"]
+    if isinstance(data, list) and all(isinstance(c, dict) for c in data):
+        if not data or any("chat_messages" in c or "uuid" in c for c in data):
+            return data
+    raise SystemExit(
+        f"{where} does not look like a conversations file (it may be an export "
+        "manifest or a list of other files). Point to conversations.json, the "
+        "export .zip, or the folder the export was unpacked into.")
+
+
 def load_conversations(path: Path) -> list:
+    """Read conversations from conversations.json, an export .zip, or a folder.
+    Zips and folders may hold several conversations*.json files (e.g. one per
+    member in an organization export); all are read."""
+    if path.is_dir():
+        files = sorted(path.rglob("conversations*.json"))
+        if not files:
+            raise SystemExit(f"No conversations*.json under {path}")
+        return [c for f in files
+                for c in _as_conversations(json.loads(f.read_text(encoding="utf-8")), str(f))]
     if path.suffix == ".zip":
         with zipfile.ZipFile(path) as z:
-            name = next(n for n in z.namelist() if n.endswith("conversations.json"))
-            return json.loads(z.read(name).decode("utf-8"))
-    return json.loads(path.read_text(encoding="utf-8"))
+            names = sorted(n for n in z.namelist()
+                           if Path(n).name.startswith("conversations") and n.endswith(".json"))
+            if not names:
+                raise SystemExit(f"No conversations*.json inside {path.name}")
+            return [c for n in names
+                    for c in _as_conversations(json.loads(z.read(n).decode("utf-8")), n)]
+    return _as_conversations(json.loads(path.read_text(encoding="utf-8")), path.name)
 
 
 def message_text(m: dict) -> str:

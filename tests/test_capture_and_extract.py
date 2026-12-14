@@ -110,3 +110,24 @@ def test_record_role():
     assert cc.record_role("user", "hello") == "user"
     assert cc.record_role("user", [{"type": "text", "text": "hi"}]) == "user"
     assert cc.record_role("user", [{"type": "tool_result", "content": "ok"}]) == "tool"
+
+
+def test_manifest_is_refused_clearly(root, tmp_path):
+    m = tmp_path / "manifest-123.json"
+    m.write_text(json.dumps(["conversations.json", "users.json"]))
+    r = _run_extract(root, str(m), "--conversation", "aaa", "--project", "x", "--out", str(tmp_path / "o.json"))
+    assert r.returncode == 1 and "does not look like a conversations file" in (r.stdout + r.stderr)
+
+
+def test_folder_and_multi_file_zip(root, tmp_path):
+    folder = tmp_path / "export"
+    (folder / "member-a").mkdir(parents=True)
+    (folder / "member-a" / "conversations.json").write_text(json.dumps(EXPORT[:1]))
+    (folder / "conversations-b.json").write_text(json.dumps({"conversations": EXPORT[1:]}))
+    assert {c["uuid"] for c in ex.load_conversations(folder)} == {"aaa", "bbb", "ccc"}
+    z = tmp_path / "org.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("a/conversations.json", json.dumps(EXPORT[:2]))
+        f.writestr("b/conversations.json", json.dumps(EXPORT[2:]))
+        f.writestr("users.json", json.dumps([{"name": "x"}]))
+    assert len(ex.load_conversations(z)) == 3
