@@ -30,7 +30,7 @@ RULES
    [CONFIDENTIAL]  other people's unpublished manuscripts, internal documents
 3. Do NOT remove research ideas, analyses, code, or AI responses.
 4. Use timestamps from the source when present, otherwise null.
-5. In each message, "redactions" counts each tag used in that message.
+5. In each message, "redactions" counts each tag used in that message. If the original text already contained a tag written out (for example, a conversation about masking that mentions [SECRET]), leave it as is and count it under "literal_tags" instead, not "redactions".
    "redaction_summary" holds the totals. Omit nothing; use 0 where none.
 6. If the output would be too long, split it: set "part" and
    "total_parts", stop after one part, and continue with the next part

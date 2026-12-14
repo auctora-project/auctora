@@ -100,16 +100,19 @@ def validate(upload: dict) -> list:
     if proc["part"] > proc["total_parts"]:
         problems.append("processing: part is greater than total_parts")
 
-    # Tag counts declared vs. tags actually present.
+    # Tag counts declared vs. tags actually present. Tags that were already
+    # written in the original text (literal_tags) are not redactions.
     totals = {t: 0 for t in TAGS}
     for m in upload["messages"]:
+        literal = m.get("literal_tags", {})
         for t in TAGS:
             found = m["content"].count(f"[{t}]")
             declared = m["redactions"].get(t, 0)
-            if found != declared:
+            if found != declared + literal.get(t, 0):
+                extra = f" + {literal[t]} literal" if literal.get(t) else ""
                 problems.append(f"message {m['index']}: [{t}] appears {found}x "
-                                f"but redactions says {declared}")
-            totals[t] += found
+                                f"but redactions says {declared}{extra}")
+            totals[t] += found - literal.get(t, 0)
     for t in TAGS:
         if upload["redaction_summary"].get(t, 0) != totals[t]:
             problems.append(f"redaction_summary: {t} should be {totals[t]}")

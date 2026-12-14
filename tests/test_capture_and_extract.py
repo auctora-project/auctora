@@ -145,3 +145,16 @@ def test_export_links_page(root, tmp_path):
     page = out.read_text()
     assert page.index("conversations-000.zip") < page.index("light_metadata-000.zip")
     assert "sig=1&amp;b=2" in page
+
+
+def test_literal_tags_are_not_redactions():
+    conv_ = conv("ddd", "Auctora — tags", "2026-12-13T10:00:00Z",
+                 ["Replace names with [PATIENT_NAME] tags. Mail me at a@b.co", "OK, [SECRET] too."])
+    upload = ex.build_upload(conv_, "auctora", "")
+    m1, m2 = upload["messages"]
+    assert m1["literal_tags"] == {"PATIENT_NAME": 1} and m1["redactions"] == {"CONTACT": 1}
+    assert m2["literal_tags"] == {"SECRET": 1} and m2["redactions"] == {}
+    assert upload["redaction_summary"] == {"CONTACT": 1}
+    assert auctora.validate(upload) == []
+    m1["literal_tags"] = {}          # without the literal count it is flagged
+    assert any("[PATIENT_NAME] appears 1x" in p for p in auctora.validate(upload))

@@ -77,6 +77,15 @@ def message_text(m: dict) -> str:
     return "\n\n".join(parts) if parts else (m.get("text") or "")
 
 
+TAGS = ["PATIENT_NAME", "PATIENT_ID", "DATE", "CONTACT", "OTHER_PHI",
+        "THIRD_PARTY", "SECRET", "CONFIDENTIAL"]
+
+
+def literal_tags(text: str) -> dict:
+    """Count tags already written in the original text, before masking."""
+    return {t: n for t in TAGS if (n := text.count(f"[{t}]"))}
+
+
 def mask(text: str):
     counts = {}
     for tag, pat in MASKS:
@@ -130,16 +139,21 @@ def main() -> int:
 def build_upload(conv: dict, project: str, model: str) -> dict:
     messages, total = [], {}
     for i, m in enumerate(conv.get("chat_messages", []), start=1):
-        text, counts = mask(message_text(m))
+        original = message_text(m)
+        literal = literal_tags(original)
+        text, counts = mask(original)
         for k, v in counts.items():
             total[k] = total.get(k, 0) + v
-        messages.append({
+        msg = {
             "index": i,
             "role": "user" if m.get("sender") == "human" else "assistant",
             "timestamp": m.get("created_at"),
             "content": text,
             "redactions": counts,
-        })
+        }
+        if literal:
+            msg["literal_tags"] = literal
+        messages.append(msg)
     return {
         "schema_version": "0.2",
         "project_id": project,

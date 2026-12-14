@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract_claude_export import mask  # noqa: E402
+from extract_claude_export import literal_tags, mask  # noqa: E402
 
 
 def block_text(content) -> str:
@@ -75,16 +75,20 @@ def transcript_to_upload(path: Path, session_id: str, project: str) -> dict:
         text = block_text(msg.get("content"))
         if not text.strip():
             continue
+        literal = literal_tags(text)
         text, counts = mask(text)
         for k, v in counts.items():
             total[k] = total.get(k, 0) + v
-        messages.append({
+        entry = {
             "index": len(messages) + 1,
             "role": record_role(rec["type"], msg.get("content")),
             "timestamp": rec.get("timestamp"),
             "content": text,
             "redactions": counts,
-        })
+        }
+        if literal:
+            entry["literal_tags"] = literal
+        messages.append(entry)
     return {
         "schema_version": "0.2",
         "project_id": project,

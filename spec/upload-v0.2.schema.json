@@ -139,6 +139,14 @@
           },
           "redactions": {
             "$ref": "#/$defs/tagCounts"
+          },
+          "literal_tags": {
+            "type": "object",
+            "description": "Tags such as [SECRET] that were already written in the original text (e.g. a conversation about masking itself), counted before masking so they are not mistaken for redactions.",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
           }
         }
       }
