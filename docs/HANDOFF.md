@@ -14,6 +14,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - Name: **Auctora** (Latin *auctor*). Rename later if a conflict appears. Earlier names dropped: CoAuthorLog (implies AI authorship), Provenote, ProvTrail, Handprint (existing marks/products).
 - Strategy: release openly as an individual first (prototype + proposal), then contact partners. Start in the US, field-agnostic. Position as an AI-contribution extension aligned with **C2PA**; approach via **Partnership on AI**, NISO, STM, preprint servers; AI companies as sponsors with conflict-of-interest safeguards (no controlling sponsor, guaranteed academic/publisher seats, open spec and code). Hand over to a neutral multi-stakeholder body later.
+- **Storage (session 001, restored in session 002 — it had been left out of this file): records go in a database from the start**: append-only tables (no update/delete; corrections are new records), hash chain, daily external timestamp anchor, WORM copy (e.g. S3 Object Lock), per-user encryption with crypto-shredding for deletion requests. Full transcripts stay private; only hashes and summaries are public (proposal principle 4). The git `ledger/` tooling is a prototype stand-in; with the repo now public, full transcripts must not be committed to it.
 - Collection phases: (1) user-filtered or script-masked uploads → (2) server-side filtering and real-time capture → (3) native workspace calling models via API. Records stored append-only, hash-chained, timestamp-anchored.
 - Verification grades: A native+matched, B real-time capture, C after-the-fact upload, D self-report/AI summary. Transparency score rewards better capture routes.
 - Multi-AI attribution: each model/agent is its own contributor; relations (built_on, revised, reviewed, verified, rejected, delegated_to); `human_oversight` can be `none`.
@@ -56,6 +57,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 ## Next steps
 
+- [ ] Author to choose: build the append-only DB now, or seal into a separate private repository until the DB exists. Either way the public repo gets hashes only
 - [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002, seal into `ledger/` (grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
 - [ ] This week: release v0.2.1 (opt-in capture, misconduct warning, related work)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
