@@ -41,10 +41,10 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - `spec/` — upload schema v0.2, contribution schema v0.2 (v0.1 kept), C2PA assertion draft
 - `prompts/filter-v0.2.md` — masking prompt for a user's own AI
 - `tools/auctora.py` — validate / seal (optionally `--encrypt-to`, `--objects`) / verify (`--identity` to open encrypted objects) / disclose (whole conversation or `--messages`)
-- `tools/extract_claude_export.py` — extract one or many conversations from a Claude export locally
+- `tools/extract_claude_export.py` — extract one or many conversations from a Claude export (zip, folder or conversations.json) locally; `tools/export_links.py` — open an organization export manifest's download links in the browser
 - `tools/claude_code_capture.py` + `.claude/settings.example.json` — auto-seal Claude Code sessions at SessionEnd (opt in: copy to `.claude/settings.local.json`; off by default so clones are never recorded)
 - `tools/contribution_mapper.py` — map / report / check / c2pa (manuscript paragraphs ↔ sealed messages)
-- `tests/` (pytest, 47 tests) and `.github/workflows/tests.yml` (CI)
+- `tests/` (pytest, 51 tests) and `.github/workflows/tests.yml` (CI)
 - `CITATION.cff`, `.zenodo.json`, `docs/RELEASE.md` — DOI release prep
 - `docs/proposal-v0.2.md` — snapshot of the public proposal for the release
 - `logs/` — per-session contribution summaries; `ledger/` — public ledger (hashes) and `ledger/disclosed/` (texts the author chose to publish); `ledger/objects/` is git-ignored
