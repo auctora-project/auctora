@@ -15,6 +15,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - Name: **Auctora** (Latin *auctor*). Rename later if a conflict appears. Earlier names dropped: CoAuthorLog (implies AI authorship), Provenote, ProvTrail, Handprint (existing marks/products).
 - Strategy: release openly as an individual first (prototype + proposal), then contact partners. Start in the US, field-agnostic. Position as an AI-contribution extension aligned with **C2PA**; approach via **Partnership on AI**, NISO, STM, preprint servers; AI companies as sponsors with conflict-of-interest safeguards (no controlling sponsor, guaranteed academic/publisher seats, open spec and code). Hand over to a neutral multi-stakeholder body later.
 - **Storage (session 001, restored in session 002 — it had been left out of this file): records go in a database from the start**: append-only tables (no update/delete; corrections are new records), hash chain, daily external timestamp anchor, WORM copy (e.g. S3 Object Lock), per-user encryption with crypto-shredding for deletion requests. Full transcripts stay private; only hashes and summaries are public (proposal principle 4). The git `ledger/` tooling is a prototype stand-in; with the repo now public, full transcripts must not be committed to it.
+- **Disclosure (author, session 002): private by default, verifiable disclosure by choice.** Levels: hashes only · only the messages a contribution line cites as evidence · a reviewed, masked full transcript. Per-message hashes let anyone check disclosed text against the sealed record. **This project discloses its own transcripts** after the author reviews a list of names/organizations to mask, so its contribution assessments stay open for review (session-001 decision). Proposal principle 4 updated.
 - Collection phases: (1) user-filtered or script-masked uploads → (2) server-side filtering and real-time capture → (3) native workspace calling models via API. Records stored append-only, hash-chained, timestamp-anchored.
 - Verification grades: A native+matched, B real-time capture, C after-the-fact upload, D self-report/AI summary. Transparency score rewards better capture routes.
 - Multi-AI attribution: each model/agent is its own contributor; relations (built_on, revised, reviewed, verified, rejected, delegated_to); `human_oversight` can be `none`.
@@ -57,7 +58,9 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 ## Next steps
 
-- [ ] Author to choose: build the append-only DB now, or seal into a separate private repository until the DB exists. Either way the public repo gets hashes only
+- [ ] Author to choose: build the append-only DB now, or seal into a separate private repository until the DB exists. The public repo gets hashes, plus transcripts the author has reviewed and chosen to disclose
+- [ ] Author to confirm: (a) unmasked originals are kept as hashes only and discarded; masked versions are stored encrypted; (b) grade A = native workspace, or real-time capture matched against the official export (session 001 had both definitions)
+- [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
 - [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002, seal into `ledger/` (grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
 - [ ] This week: release v0.2.1 (opt-in capture, misconduct warning, related work)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix

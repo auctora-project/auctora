@@ -51,7 +51,7 @@ No widely used system yet builds disclosure from the actual conversation logs, m
 1. **Transparency, not detection.** The system shows how well a paper's process is documented. It does not claim to prove the absence of AI use, and it does not use AI-text detectors, which misfire often, especially on non-native English writing.
 2. **Authors decide and remain responsible.** The system proposes; authors confirm. Responsibility for content stays with the human authors, as journal policies require.
 3. **Task-level, not a single percentage.** Contributions are recorded per task and level, because one number cannot capture intellectual work.
-4. **Privacy first.** Patient data, third-party personal data, secrets and confidential manuscripts are masked before storage. Full logs stay private; only summaries and hashes are shared.
+4. **Privacy first.** Patient data, third-party personal data, secrets and confidential manuscripts are masked before storage. Full logs stay private; only summaries and hashes are shared. Authors may choose to disclose more, in verifiable form: only the messages a contribution line cites as evidence, or a reviewed, masked full transcript. Because every message is hashed when sealed, anyone can check that disclosed text matches the sealed record. This project discloses its own transcripts so that its contribution assessments can be reviewed.
 5. **Open and neutral.** Open-source code, an open data specification, and multi-stakeholder governance in which no single company controls the standard.
 
 ## How it works
