@@ -29,6 +29,7 @@
 | v0.2.1 release | Created release v0.2.1 on the web; supplied the concept DOI | Version bump, CHANGELOG, release notes; recorded concept DOI 10.5281/zenodo.25151873 and v0.2.1 DOI 10.5281/zenodo.25174012 | Shared |
 | Repository safeguards | Restricted visibility change, deletion and transfer to org Owners; created the private ledger repo; deferred key creation to a personal PC | Recommended the restriction and keeping keys off the work computer | Assisted |
 | Outreach drafts | Asked for introduction emails | Drafted four emails (Provenrail, cowriting-editor, DraftMarks, AI Provenance Passport), each disclosing that it was drafted with Claude | Led |
+| Personal PC setup | Installed Git and Python, cloned both repos, approved Git Credential Manager after checking the request, generated the key | Step-by-step instructions; explained the device-login safety check; validated the public key | Assisted |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded
