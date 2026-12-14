@@ -55,7 +55,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 2. Name claude.ai chats "Auctora — …" so monthly batch extraction can find them.
 3. At session end, write `logs/session-NNN.md` (task | author | AI | AI role) and update this file's "Decisions" and "Next steps".
 4. Commit as `Claude (AI, Auctora session NNN) <noreply@anthropic.com>` and say in the message that it was written at the author's direction.
-5. Pending raw transcripts: session 001 = claude.ai conversation `9a4deb2b-b83d-40cb-896c-fb792ce52bb9` (extract at month end with `--conversation`); session 002 = the claude.ai chat titled "Auctora — session 002" (picked up by `--title-contains auctora`).
+5. Raw transcripts: session 001 (`9a4deb2b-b83d-40cb-896c-fb792ce52bb9`) **sealed encrypted on 2026-12-14, grade C** (82 messages, ledger head `dbac100a…`; object in the private repo). Session 002 = claude.ai chat `e7d19037-54be-4f41-b6b8-d43ded3b57c8` ("Auctora — session 002"): seal after the session ends, from a fresh export. Organization exports arrive as a manifest: open it with `tools/export_links.py`, download `conversations-000.zip` in the browser, then extract with `--conversation`.
 6. Run `pytest -q` before committing.
 7. Cloud (claude.ai) sessions cannot create GitHub releases or push tags; the author creates releases on the web or from Claude Code on a PC.
 
@@ -65,7 +65,9 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [x] Org settings: only Owners can change visibility, delete or transfer repositories (session 002). Private repo `auctora-ledger-private` created by the author (not checked by the AI: AI sessions deliberately have no access to it)
 - [ ] Author to confirm: (a) unmasked originals are kept as hashes only and discarded; masked versions are stored encrypted; (b) grade A = native workspace, or real-time capture matched against the official export (session 001 had both definitions)
 - [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
-- [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002 on the author's PC, seal encrypted (`--objects` in the private repo, `--encrypt-to` the author's key; grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
+- [x] Session 001 sealed encrypted (grade C) from the author's PC; key backup verified by decrypting it (session 002)
+- [ ] After session 002 ends: new export → extract `e7d19037-54be-4f41-b6b8-d43ded3b57c8` → seal encrypted
+- [ ] Anchor `ledger/HEAD.txt` with OpenTimestamps (`pip install opentimestamps-client`, `ots stamp ledger/HEAD.txt`; commit the `.ots` file)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
 - [ ] Rename the proposal doc's file title from "CoAuthorLog proposal…" to Auctora (author to confirm)
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
