@@ -8,7 +8,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - Public proposal (draft for comment): https://claude.ai/artifact/WZAtPvGPHLULz5tA31rp1v
 - Internal planning notes (Korean): https://claude.ai/artifact/1HKtqZbRcCK4ZYCC4m2w6v
-- Zenodo: cite all versions with DOI 10.5281/zenodo.25151873 (concept DOI); v0.2.0 alone = 10.5281/zenodo.25151874. v0.2.1 released 2026-12-14. Repository is public.
+- Zenodo: cite all versions with DOI 10.5281/zenodo.25151873 (concept DOI); v0.2.0 = 10.5281/zenodo.25151874; v0.2.1 = 10.5281/zenodo.25174012 (2026-12-14). Repository is public.
 
 ## Decisions so far (session 001, 2026-12-13)
 
@@ -60,7 +60,8 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 ## Next steps
 
-- [ ] **Author:** create private repo `auctora-ledger-private`; restrict visibility changes to Owners; generate an age key, back it up twice, send the public key (`age1...`)
+- [ ] **Author (on a personal PC, not the work computer):** generate an age key, back it up twice, send the public key (`age1...`)
+- [x] Org settings: only Owners can change visibility, delete or transfer repositories (session 002). Private repo `auctora-ledger-private` created by the author (not checked by the AI: AI sessions deliberately have no access to it)
 - [ ] Author to confirm: (a) unmasked originals are kept as hashes only and discarded; masked versions are stored encrypted; (b) grade A = native workspace, or real-time capture matched against the official export (session 001 had both definitions)
 - [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
 - [ ] This week: request a Claude data export now (no need to wait for month end), extract sessions 001–002 on the author's PC, seal encrypted (`--objects` in the private repo, `--encrypt-to` the author's key; grade C); anchor `ledger/HEAD.txt` with OpenTimestamps
