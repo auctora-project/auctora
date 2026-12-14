@@ -131,3 +131,17 @@ def test_folder_and_multi_file_zip(root, tmp_path):
         f.writestr("b/conversations.json", json.dumps(EXPORT[2:]))
         f.writestr("users.json", json.dumps([{"name": "x"}]))
     assert len(ex.load_conversations(z)) == 3
+
+
+def test_export_links_page(root, tmp_path):
+    m = tmp_path / "manifest.json"
+    m.write_text(json.dumps({"data_files": [
+        {"batch_index": 0, "export_url": "https://x.example/a?sig=1&b=2", "category": "light_metadata", "filename": "light_metadata-000.zip"},
+        {"batch_index": 5, "export_url": "https://x.example/c?sig=3", "category": "conversations", "filename": "conversations-000.zip"}]}))
+    out = tmp_path / "links.html"
+    r = subprocess.run([sys.executable, str(root / "tools/export_links.py"), str(m), "--out", str(out), "--no-open"],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    page = out.read_text()
+    assert page.index("conversations-000.zip") < page.index("light_metadata-000.zip")
+    assert "sig=1&amp;b=2" in page
