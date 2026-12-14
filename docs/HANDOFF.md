@@ -70,7 +70,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] By end of December: publish a pilot call; recruit 5–10 pilot users from non-sensitive fields (CS/AI, social science, meta-research); apply for Anthropic AI for Science credits
-- [ ] Next week: contact 3–4 related projects (Provenrail, cowriting-editor, DraftMarks authors, AI Provenance Passport)
+- [ ] Next week: contact 3–4 related projects (Provenrail, cowriting-editor, DraftMarks authors, AI Provenance Passport). Drafts for the author to review and send: https://claude.ai/artifact/TrXJM5UqyEFqNL3fSAuUGd
 - [ ] January: contact Partnership on AI, C2PA (CAWG) and STM with prototype, assertion draft and early pilot data
 - [ ] February: v0.3 from pilot feedback; short preprint on results
 - [ ] Later: medical/patient-data use (HIPAA review, server-side PHI filtering)
