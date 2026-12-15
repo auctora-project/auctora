@@ -8,7 +8,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - Public proposal (draft for comment): https://claude.ai/artifact/WZAtPvGPHLULz5tA31rp1v
 - Internal planning notes (Korean): https://claude.ai/artifact/1HKtqZbRcCK4ZYCC4m2w6v
-- Zenodo: cite all versions with DOI 10.5281/zenodo.25151873 (concept DOI); v0.2.0 = 10.5281/zenodo.25151874; v0.2.1 = 10.5281/zenodo.25174012 (2026-12-14). Repository is public.
+- Zenodo: cite all versions with DOI 10.5281/zenodo.25151873 (concept DOI); v0.2.0 = 10.5281/zenodo.25151874; v0.2.1 = 10.5281/zenodo.25174012 (2026-12-14); v0.2.2 = 10.5281/zenodo.25217714 (2026-12-15). Repository is public.
 
 ## Decisions so far (session 001, 2026-12-13)
 
@@ -72,7 +72,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Anchor `ledger/HEAD.txt` with OpenTimestamps (`pip install opentimestamps-client`, `ots stamp ledger/HEAD.txt`; commit the `.ots` file)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
 - [x] Proposal doc renamed to "Auctora proposal…"; TRAIL-AI added to related work (session 002)
-- [ ] **Author:** publish release v0.2.2 on GitHub (notes in CHANGELOG.md), then send the AI the new version DOI
+- [x] v0.2.2 released by the author; DOI 10.5281/zenodo.25217714 (session 002)
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] By end of December: publish a pilot call; recruit 5–10 pilot users from non-sensitive fields (CS/AI, social science, meta-research); apply for Anthropic AI for Science credits

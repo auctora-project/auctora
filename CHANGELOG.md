@@ -2,6 +2,8 @@
 
 ## v0.2.2 — 2026-12-15
 
+DOI [10.5281/zenodo.25217714](https://doi.org/10.5281/zenodo.25217714).
+
 From the first real use: sealing session 001 from an organization export on the author's PC.
 
 ### Added
