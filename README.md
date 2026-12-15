@@ -4,7 +4,7 @@
 
 Open, field-agnostic records of who did what — human or AI — in research papers, built from the actual AI conversation logs.
 
-**Status:** early prototype, v0.2.1. Cite all versions: DOI [10.5281/zenodo.25151873](https://doi.org/10.5281/zenodo.25151873) (v0.2.0 alone: 10.5281/zenodo.25151874). Changes: `CHANGELOG.md`. Release steps: `docs/RELEASE.md`. Proposal and discussion: see `docs/links.md`.
+**Status:** early prototype, v0.2.2. Cite all versions: DOI [10.5281/zenodo.25151873](https://doi.org/10.5281/zenodo.25151873) (v0.2.0 alone: 10.5281/zenodo.25151874). Changes: `CHANGELOG.md`. Release steps: `docs/RELEASE.md`. Proposal and discussion: see `docs/links.md`.
 
 ## What works today
 
@@ -107,6 +107,7 @@ Auctora builds on, and hopes to collaborate with:
 - [Emboss in Ellipsus](https://help.ellipsus.com/article/emboss) — opt-in writing history; explicitly not an AI detector
 - [iA Writer Authorship](https://ia.net/writer/support/editor/authorship) — attributes text to authors, including AI, in the editor
 - [DraftMarks](https://arxiv.org/abs/2509.23505) — shows human–AI co-writing process to readers as editing marks (arXiv 2025)
+- [TRAIL-AI](https://preprints.jmir.org/preprint/114922) — reporting framework for AI-mediated evidence and scientific provenance (JMIR preprint)
 - [CreditMap (ICML 2026)](https://icml.cc/virtual/2026/73562) and [IBM AI Attribution Toolkit](https://www.research.ibm.com/blog/AI-attribution-toolkit)
 
 Standards and vocabularies: [STM classification of AI use in manuscript preparation (2025)](https://niso.org/niso-io/2025/09/stm-releases-recommendations-classification-ai-use-manuscript-preparation), [CRediT](https://credit.niso.org/), [C2PA 2.2](https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html), [IPTC Digital Source Type](https://cv.iptc.org/newscodes/digitalsourcetype/), [ICMJE AI recommendations](https://icmje.acponline.org/recommendations/browse/artificial-intelligence/).

@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.2.2 — 2026-12-15
+
+From the first real use: sealing session 001 from an organization export on the author's PC.
+
+### Added
+- `tools/export_links.py`: organization exports arrive as a manifest whose per-file links need the signed-in browser (direct downloads get HTTP 403); the tool writes a local link page outside the repository and opens it.
+- Upload schema: `literal_tags` (tags already written in the original text, e.g. a conversation about masking) and `processing.export_matched`.
+
+### Changed
+- Extractor reads export folders and zips with several `conversations*.json` files, and refuses a manifest with a clear message.
+- Grade A = native workspace, **or** real-time capture matched against the provider's official export; real-time capture alone stays B.
+- README and proposal: TRAIL-AI added to related work; proposal snapshot refreshed.
+
+### Fixed
+- Validation no longer flags tag names written in the conversation itself as undeclared redactions.
+- 51 tests (was 47).
+
 ## v0.2.1 — 2026-12-14
 
 DOI [10.5281/zenodo.25174012](https://doi.org/10.5281/zenodo.25174012). Cite all versions: [10.5281/zenodo.25151873](https://doi.org/10.5281/zenodo.25151873).

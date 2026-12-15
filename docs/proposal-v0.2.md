@@ -40,6 +40,7 @@ Closely related efforts we intend to build on and collaborate with, not compete 
 - **Writing-app authorship records**: [Skeleton Draft](https://www.producthunt.com/p/skeleton-draft/writers-shouldn-t-have-to-prove-they-re-human) records every AI action and can export an authorship document comparing user-authored and AI-assisted material; [Emboss in Ellipsus](https://help.ellipsus.com/article/emboss) shares an opt-in writing history and states plainly that it is not an AI detector.
 - **Authorship marking in editors**: [iA Writer](https://ia.net/writer/support/editor/authorship) attributes text to authors, including AI, and detects conversations pasted from ChatGPT.
 - **Showing the process to readers**: [DraftMarks](https://arxiv.org/abs/2509.23505) (Stanford, arXiv 2025) turns human–AI interaction logs into familiar editing marks so readers can see how a co-written text came about.
+- **Reporting AI-mediated evidence**: [TRAIL-AI](https://preprints.jmir.org/preprint/114922) (JMIR preprint) proposes a reporting framework for how AI-mediated processes shape evidence selection and reasoning in scientific work.
 - **Agent audit trails**: Provenrail (signed, hash-chained records of AI agent calls), whose stated principle "completeness is never claimed" matches ours ([Provenrail](https://pypi.org/project/provenrail/)).
 
 Our specific contribution is the combination: cross-tool conversation logs, section-level mapping to manuscripts, explicit verification grades, and a path to a C2PA-aligned standard.
@@ -232,3 +233,4 @@ The author approved the four design decisions as recommended, on explanations an
 - [Ellipsus — Emboss](https://help.ellipsus.com/article/emboss)
 - [iA Writer — Authorship](https://ia.net/writer/support/editor/authorship)
 - [DraftMarks: Enhancing Transparency in Human-AI Co-Writing Through Interactive Skeuomorphic Process Traces (arXiv 2509.23505)](https://arxiv.org/abs/2509.23505)
+- [TRAIL-AI Reporting Framework for AI-Mediated Evidence and Scientific Provenance (JMIR preprint 114922)](https://preprints.jmir.org/preprint/114922)

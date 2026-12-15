@@ -35,6 +35,7 @@
 | Sealing cadence | Proposed keeping the session open instead of ending it; set the cadence: seal by unit of work when he has time, with the AI reminding him | Corrected its earlier claim that sealing an open session causes a conflict (per-message hashes make later snapshots consistent) | Shared |
 | Grade A and originals | Confirmed both as proposed | Implemented `export_matched` and the A-grade rule; updated HANDOFF | Shared |
 | Outreach contacts | Asked to save the Provenrail email as a Gmail draft | Found public contacts (no guessed addresses); saved the draft unsent | Led |
+| Stage 1 wrap-up | Approved the three remaining stage-1 items | Renamed the proposal doc; added TRAIL-AI; prepared v0.2.2 (version, CHANGELOG, release notes) | Led |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded

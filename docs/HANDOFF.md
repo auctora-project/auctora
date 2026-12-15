@@ -23,7 +23,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - Collection phases: (1) user-filtered or script-masked uploads → (2) server-side filtering and real-time capture → (3) native workspace calling models via API. Records stored append-only, hash-chained, timestamp-anchored.
 - Verification grades (confirmed by the author 2026-12-15): **A** = native workspace, or real-time capture matched against the official export (`processing.export_matched`); **B** = real-time capture not yet matched; **C** = after-the-fact upload; **D** = self-report/AI summary. Transparency score rewards better capture routes.
 - Multi-AI attribution: each model/agent is its own contributor; relations (built_on, revised, reviewed, verified, rejected, delegated_to); `human_oversight` can be `none`.
-- Known related work to collaborate with: cowriting-editor, AI Provenance Passport (JMIR), NeurIPS 2026 "submit the transcripts" paper, Provenrail, Nibtrace, Writion, CreditMap.
+- Known related work to collaborate with: cowriting-editor, AI Provenance Passport (JMIR), NeurIPS 2026 "submit the transcripts" paper, Provenrail, Nibtrace, Writion, CreditMap; added in session 002: Skeleton Draft, Ellipsus Emboss, iA Writer Authorship, DraftMarks, TRAIL-AI (full list in README "Related work").
 - Dogfooding: this project records its own human–AI contributions. Assessments stay **open for community review**; the author does not finalize them.
 
 ## Decisions in session 002 (2026-12-13; proposed by the AI, approved by the author the same day)
@@ -71,7 +71,8 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Next seal (when the AI reminds): new export → extract `e7d19037-54be-4f41-b6b8-d43ded3b57c8` (session 002 snapshot) → seal encrypted
 - [ ] Anchor `ledger/HEAD.txt` with OpenTimestamps (`pip install opentimestamps-client`, `ots stamp ledger/HEAD.txt`; commit the `.ots` file)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
-- [ ] Rename the proposal doc's file title from "CoAuthorLog proposal…" to Auctora (author to confirm)
+- [x] Proposal doc renamed to "Auctora proposal…"; TRAIL-AI added to related work (session 002)
+- [ ] **Author:** publish release v0.2.2 on GitHub (notes in CHANGELOG.md), then send the AI the new version DOI
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] By end of December: publish a pilot call; recruit 5–10 pilot users from non-sensitive fields (CS/AI, social science, meta-research); apply for Anthropic AI for Science credits
