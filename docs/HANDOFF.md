@@ -57,8 +57,8 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 4. Commit as `Claude (AI, Auctora session NNN) <noreply@anthropic.com>` and say in the message that it was written at the author's direction.
 5. Raw transcripts: session 001 (`9a4deb2b-b83d-40cb-896c-fb792ce52bb9`) **sealed encrypted on 2026-12-14, grade C** (82 messages, ledger head `dbac100a…`; object in the private repo). Session 002 = claude.ai chat `e7d19037-54be-4f41-b6b8-d43ded3b57c8` ("Auctora — session 002"), still open. Organization exports arrive as a manifest: open it with `tools/export_links.py`, download `conversations-000.zip` in the browser, then extract with `--conversation`.
 6. Run `pytest -q` before committing.
-8. **Sealing cadence (author, 2026-12-15): flexible, by unit of work, when the author has time.** A session may stay open across days; sealing an open session is fine: a later, longer snapshot keeps the earlier messages' hashes, so each snapshot adds evidence. **The AI reminds the author when a seal is due** (after a substantial unit of work, or roughly a week since the last seal). Sealing needs the author's personal PC (key, export); everything else can be done from any browser.
 7. Cloud (claude.ai) sessions cannot create GitHub releases or push tags; the author creates releases on the web or from Claude Code on a PC.
+8. **Sealing cadence (author, 2026-12-15): flexible, by unit of work, when the author has time.** A session may stay open across days; sealing an open session is fine: a later, longer snapshot keeps the earlier messages' hashes, so each snapshot adds evidence. **The AI reminds the author when a seal is due** (after a substantial unit of work, or roughly a week since the last seal). Sealing needs the author's personal PC (key, export); everything else can be done from any browser.
 
 ## Next steps
 
