@@ -32,6 +32,7 @@
 | Personal PC setup | Installed Git and Python, cloned both repos, approved Git Credential Manager after checking the request, generated the key | Step-by-step instructions; explained the device-login safety check; validated the public key | Assisted |
 | First real export | Requested the organization export; downloaded files via the link page; extracted session 001 (82 messages) | Found that organization exports arrive as a manifest with per-file links that need the browser (403 otherwise); added `export_links.py`; made the extractor read folders and multi-file zips; fixed a validation false positive (tag names written in the conversation itself) with `literal_tags` | Shared |
 | Sealing session 001 | Sealed session 001 encrypted on his PC and pushed both repos; verified the key backup by decrypting | Checked the public ledger for leaks (no title, no conversation id, contents encrypted) | Shared |
+| Sealing cadence | Proposed keeping the session open instead of ending it; set the cadence: seal by unit of work when he has time, with the AI reminding him | Corrected its earlier claim that sealing an open session causes a conflict (per-message hashes make later snapshots consistent) | Shared |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded
