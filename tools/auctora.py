@@ -46,12 +46,14 @@ GRADE_BY_FILTER = {"native": "A", "server_ai": "B", "script": "C", "user_ai": "C
 
 
 def grade_for(proc: dict) -> str:
-    """Native capture is A; real-time capture (hook or connector) is at least B;
-    after-the-fact uploads are C. Export cross-checks can raise B to A later."""
+    """Grade A: captured in the native workspace, or captured in real time AND
+    matched against the provider's official export. Grade B: real-time capture
+    (hook or connector) not yet matched. Grade C: after-the-fact uploads.
+    (Author decision, 2026-12-15.)"""
     if proc["filtered_by"] == "native":
         return "A"
     if proc.get("capture") in ("realtime_hook", "connector"):
-        return "B"
+        return "A" if proc.get("export_matched") else "B"
     return GRADE_BY_FILTER[proc["filtered_by"]]
 
 # Heuristic patterns for identifiers that survived filtering.

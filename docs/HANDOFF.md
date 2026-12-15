@@ -18,9 +18,10 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - **Disclosure (author, session 002): private by default, verifiable disclosure by choice.** Levels: hashes only · only the messages a contribution line cites as evidence · a reviewed, masked full transcript. Per-message hashes let anyone check disclosed text against the sealed record. **This project discloses its own transcripts** after the author reviews a list of names/organizations to mask, so its contribution assessments stay open for review (session-001 decision). Proposal principle 4 updated.
 - **Storage now (author, session 002, security review):** until the DB exists, seal **encrypted** (`age`, via `pyrage`) into a separate private repository (`auctora-project/auctora-ledger-private`); the public repo gets `ledger/ledger.jsonl` and `HEAD.txt` only. Unmasked originals stay on the user's PC. The author alone holds the key (backed up in two places; never in a repo, chat or memory). Build the DB with WORM storage when other users arrive (phase 2).
 - **Author's age public key** (safe to publish; the secret key is only on the author's personal PC): `age1mqm93j2x77rlnv4n6kc2qhkuhwjqlc8vtm7urjmtmrz0z9ls3s3s3vpycz`. Use it with `seal --encrypt-to` and `AUCTORA_ENCRYPT_TO`.
+- **Originals (confirmed by the author 2026-12-15):** unmasked originals are kept only as hashes and discarded; masked versions are stored encrypted.
 - **Where processing happens, by phase:** phase 1 = each user's own PC (masking, sealing, encryption; user holds the key) · phase 2 = first masking in the browser, second on the server; per-user server-managed keys with crypto-shredding, optional user-held keys · phase 3 = server (native workspace).
 - Collection phases: (1) user-filtered or script-masked uploads → (2) server-side filtering and real-time capture → (3) native workspace calling models via API. Records stored append-only, hash-chained, timestamp-anchored.
-- Verification grades: A native+matched, B real-time capture, C after-the-fact upload, D self-report/AI summary. Transparency score rewards better capture routes.
+- Verification grades (confirmed by the author 2026-12-15): **A** = native workspace, or real-time capture matched against the official export (`processing.export_matched`); **B** = real-time capture not yet matched; **C** = after-the-fact upload; **D** = self-report/AI summary. Transparency score rewards better capture routes.
 - Multi-AI attribution: each model/agent is its own contributor; relations (built_on, revised, reviewed, verified, rejected, delegated_to); `human_oversight` can be `none`.
 - Known related work to collaborate with: cowriting-editor, AI Provenance Passport (JMIR), NeurIPS 2026 "submit the transcripts" paper, Provenrail, Nibtrace, Writion, CreditMap.
 - Dogfooding: this project records its own human–AI contributions. Assessments stay **open for community review**; the author does not finalize them.
@@ -44,7 +45,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - `tools/extract_claude_export.py` — extract one or many conversations from a Claude export (zip, folder or conversations.json) locally; `tools/export_links.py` — open an organization export manifest's download links in the browser
 - `tools/claude_code_capture.py` + `.claude/settings.example.json` — auto-seal Claude Code sessions at SessionEnd (opt in: copy to `.claude/settings.local.json`; off by default so clones are never recorded)
 - `tools/contribution_mapper.py` — map / report / check / c2pa (manuscript paragraphs ↔ sealed messages)
-- `tests/` (pytest, 51 tests) and `.github/workflows/tests.yml` (CI)
+- `tests/` (pytest, 51 tests; grade cases extended) and `.github/workflows/tests.yml` (CI)
 - `CITATION.cff`, `.zenodo.json`, `docs/RELEASE.md` — DOI release prep
 - `docs/proposal-v0.2.md` — snapshot of the public proposal for the release
 - `logs/` — per-session contribution summaries; `ledger/` — public ledger (hashes) and `ledger/disclosed/` (texts the author chose to publish); `ledger/objects/` is git-ignored
@@ -64,7 +65,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 - [x] Author's personal PC set up: Git, Python, jsonschema, pyrage; both repos cloned; age key generated (public key above; author to keep two backups of the secret key) (session 002)
 - [x] Org settings: only Owners can change visibility, delete or transfer repositories (session 002). Private repo `auctora-ledger-private` created by the author (not checked by the AI: AI sessions deliberately have no access to it)
-- [ ] Author to confirm: (a) unmasked originals are kept as hashes only and discarded; masked versions are stored encrypted; (b) grade A = native workspace, or real-time capture matched against the official export (session 001 had both definitions)
+- [x] Confirmed originals handling and the grade A definition; `grade_for()` and the upload schema updated (session 002)
 - [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
 - [x] Session 001 sealed encrypted (grade C) from the author's PC; key backup verified by decrypting it (session 002)
 - [ ] Next seal (when the AI reminds): new export → extract `e7d19037-54be-4f41-b6b8-d43ded3b57c8` (session 002 snapshot) → seal encrypted

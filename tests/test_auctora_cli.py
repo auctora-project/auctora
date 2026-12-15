@@ -59,6 +59,8 @@ def test_grades():
     assert auctora.grade_for({"filtered_by": "native"}) == "A"
     assert auctora.grade_for({"filtered_by": "script", "capture": "realtime_hook"}) == "B"
     assert auctora.grade_for({"filtered_by": "user_ai", "capture": "connector"}) == "B"
+    assert auctora.grade_for({"filtered_by": "script", "capture": "realtime_hook", "export_matched": True}) == "A"
+    assert auctora.grade_for({"filtered_by": "script", "capture": "export", "export_matched": True}) == "C"
     assert auctora.grade_for({"filtered_by": "server_ai"}) == "B"
     assert auctora.grade_for({"filtered_by": "user_ai", "capture": "export"}) == "C"
     assert auctora.grade_for({"filtered_by": "none"}) == "C"

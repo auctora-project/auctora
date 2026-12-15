@@ -98,6 +98,10 @@
             "manual"
           ],
           "description": "How the conversation was captured."
+        },
+        "export_matched": {
+          "type": "boolean",
+          "description": "True when a real-time capture was cross-checked against the provider's official export and matched. Real-time capture plus a match is grade A."
         }
       }
     },
