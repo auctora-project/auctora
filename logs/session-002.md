@@ -38,6 +38,8 @@
 | Stage 1 wrap-up | Approved the three remaining stage-1 items | Renamed the proposal doc; added TRAIL-AI; prepared v0.2.2 (version, CHANGELOG, release notes) | Led |
 | HANDOFF sync | Decided in another chat (2026-12-15) to add prose/fiction as a dogfooded side track and defer video | Found the Project copy of HANDOFF newer than the repository copy and merged it in; added a convention to check for this | Assisted |
 | New laptop setup | Set up a new Windows laptop; ran the tests and reported two rounds of failures | Fixed a cp949 crash in the tools and default-encoding reads in the tests; added Windows CI and an EncodingWarning guard so this class of bug fails automatically | Shared |
+| Sealing on the new laptop | Requested a new export, downloaded it, ran the extraction, validation, sealing and pushes on his PC; anchored the head on opentimestamps.org | Found the other two Auctora chats and proposed sealing them together; gave the commands; corrected its own wrong entry-count estimate (283 → 286: one header entry per conversation) | Shared |
+| First mapper run on real data | Ran the mapper on the proposal and shared the matrix | Recognised that 40 of 49 "no record" paragraphs were an extraction bug (tool-call text dropped), not evidence. Session 003 pushed the same fix four minutes earlier; this session kept that fix, dropped its own duplicate and added end-to-end regression tests | Led |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded

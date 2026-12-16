@@ -162,3 +162,28 @@ def test_v03_creative_record_checks(root):
     assert cm.check_record(rec) == []
     bad = dict(rec, contributions=[dict(rec["contributions"][0], contribution_kind="vibes")])
     assert cm.check_record(bad)
+
+
+def test_text_written_through_a_tool_call_is_matched(root, tmp_path):
+    """End to end: a paragraph the AI wrote only through a tool call must reach
+    the sealed record and be matched. The first real mapper run (2026-12-16)
+    showed 40 of 49 proposal paragraphs as no_record because it did not."""
+    import extract_claude_export as ex
+    para = ("Authors need a practical way to show how AI shaped each section of a paper, "
+            "built from the conversations that actually took place rather than from memory.")
+    conv = {"uuid": "t1", "name": "doc via tool", "chat_messages": [
+        {"sender": "human", "created_at": "2026-12-16T09:00:00Z",
+         "content": [{"type": "text", "text": "Draft the summary paragraph in the doc."}]},
+        {"sender": "assistant", "created_at": "2026-12-16T09:00:05Z",
+         "content": [{"type": "tool_use", "name": "mcp__Claude_Docs__batch",
+                      "input": {"batch": [{"op": "replace", "markdown": "## Summary\n\n" + para}]}}]}]}
+    upload = tmp_path / "u.json"
+    upload.write_text(json.dumps(ex.build_upload(conv, "auctora", "")), encoding="utf-8")
+    ledger = tmp_path / "ledger"
+    r = subprocess.run([sys.executable, str(root / "tools" / "auctora.py"), "seal", str(upload),
+                        "--ledger", str(ledger)], capture_output=True, encoding="utf-8", errors="replace")
+    assert r.returncode == 0, r.stdout + r.stderr
+    ms = tmp_path / "m.md"
+    ms.write_text("# Summary\n\n" + para + "\n", encoding="utf-8")
+    m = cm.build_mapping(ms, ledger, "", False)
+    assert m["paragraphs"][0]["origin"] == "ai_verbatim"
