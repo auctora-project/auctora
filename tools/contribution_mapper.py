@@ -41,7 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auctora  # noqa: E402
 
-VERSION = "0.1"
+VERSION = "0.2"
 CONTRIB_SCHEMA = auctora.ROOT / "spec" / "contribution-v0.2.schema.json"
 CONTRIB_SCHEMAS = {v: auctora.ROOT / "spec" / f"contribution-v{v}.schema.json"
                    for v in ("0.2", "0.3")}  # report writes 0.3 with --work-type
@@ -164,37 +164,68 @@ class Index:
             for i in self.inv.get(sh, ()):
                 hits[i] += 1
         top = sorted(hits, key=lambda i: -hits[i])[:self.MAX_CANDIDATES]
-        out = {}
+        out, self.last_cover = {}, {}
         for i in top:
             sm = difflib.SequenceMatcher(None, toks, self.toks[i], autojunk=False)
-            matched = sum(b.size for b in sm.get_matching_blocks() if b.size >= 2)
-            out[i] = matched / len(toks)
+            blocks = [b for b in sm.get_matching_blocks() if b.size >= 2]
+            out[i] = sum(b.size for b in blocks) / len(toks)
+            self.last_cover[i] = {k for b in blocks for k in range(b.a, b.a + b.size)}
+        self.last_len = len(toks)
         return out
 
+    def union_score(self, ids) -> float:
+        """Share of the last paragraph's words covered by any of these messages
+        together, e.g. a paragraph first drafted in one message and then changed
+        by find-and-replace edits in later ones."""
+        if not self.last_len:
+            return 0.0
+        covered = set().union(*(self.last_cover.get(i, set()) for i in ids)) if ids else set()
+        return len(covered) / self.last_len
 
-def classify(scores: dict, messages: list):
-    """Return (origin, score, evidence message indexes)."""
+
+def same_message(m: dict) -> tuple:
+    """Snapshots of one conversation sealed at different times repeat its messages."""
+    return (m.get("timestamp") or m.get("entry_hash") or id(m), m.get("message_index"), m["role"])
+
+
+def classify(scores: dict, messages: list, index=None):
+    """Return (origin, score, evidence message indexes, note)."""
     if not scores:
-        return "no_record", 0.0, []
+        return "no_record", 0.0, [], ""
     best = max(scores, key=lambda i: (scores[i], -messages[i]["order"]))
     best_score = scores[best]
     if best_score < BANDS[-1][1]:
-        return "no_record", round(best_score, 3), []
+        return "no_record", round(best_score, 3), [], ""
     human_first = [i for i, s in scores.items()
                    if s >= HUMAN_FIRST and messages[i]["role"] == "user"
                    and messages[i]["order"] <= messages[best]["order"]]
     if human_first:
         first = min(human_first, key=lambda i: messages[i]["order"])
-        return "human_text", round(scores[first], 3), [first]
+        return "human_text", round(scores[first], 3), [first], ""
     if messages[best]["role"] != "assistant":
         # Best match is the person's own (or tool) text but below HUMAN_FIRST.
         return ("human_text" if messages[best]["role"] == "user" else "no_record",
-                round(best_score, 3), [best])
-    origin = next(name for name, floor in BANDS if best_score >= floor)
-    support = sorted((i for i, s in scores.items()
-                      if messages[i]["role"] == "assistant" and s >= BANDS[-1][1]),
-                     key=lambda i: -scores[i])[:3]
-    return origin, round(best_score, 3), support
+                round(best_score, 3), [best], "")
+    ai = [i for i, s in scores.items()
+          if messages[i]["role"] == "assistant" and s >= BANDS[-1][1]]
+    note = ""
+    score = best_score
+    if best_score < BANDS[0][1] and index is not None:
+        # No single AI message holds the paragraph; several may (draft + edits).
+        joint = index.union_score(ai)
+        if joint >= BANDS[0][1]:
+            score, note = joint, f"assembled from {len(ai)} AI messages (e.g. a draft and later edits); best single message {best_score:.2f}"
+    origin = next(name for name, floor in BANDS if score >= floor)
+    # Evidence: messages close to the best score, earliest first (where the text
+    # first appeared, not later quotations), each message once across snapshots.
+    near = [i for i in ai if scores[i] >= best_score - 0.05] if not note else ai
+    seen, support = set(), []
+    for i in sorted(near, key=lambda i: messages[i]["order"]):
+        key = same_message(messages[i])
+        if key not in seen:
+            seen.add(key)
+            support.append(i)
+    return origin, round(score, 3), support[:3], note
 
 
 def build_mapping(manuscript: Path, ledger_dir: Path, project: str, force: bool,
@@ -210,15 +241,16 @@ def build_mapping(manuscript: Path, ledger_dir: Path, project: str, force: bool,
     for p in split_manuscript(raw):
         sc = index.scores(p["text"])
         if not shingle_size(tokens(p["text"])):
-            origin, score, ev = "too_short", 0.0, []
+            origin, score, ev, note = "too_short", 0.0, [], ""
         else:
-            origin, score, ev = classify(sc, messages)
+            origin, score, ev, note = classify(sc, messages, index)
         out_pars.append({
             "id": p["id"], "section": p["section"],
             "sha256": auctora.sha256(p["text"].encode("utf-8")),
             "words": len(tokens(p["text"])),
             "preview": p["text"][:80],
             "origin": origin, "score": score,
+            **({"note": note} if note else {}),
             "evidence": [{
                 "object_hash": messages[i]["object_hash"],
                 "message_index": messages[i]["message_index"],

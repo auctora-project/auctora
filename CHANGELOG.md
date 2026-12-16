@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Contribution mapper 0.2: a paragraph that no single AI message holds, but several do together (a draft plus later find-and-replace edits), is classed by their joint coverage and noted as assembled, instead of being reported as "AI text revised afterwards", which the record turned into a human revision. Evidence lists the earliest matching messages first (where the text first appeared, not later quotations) and each message once across repeated snapshots. Found on the first run against the `extract-0.3` re-seal: six proposal paragraphs edited by the AI in session 002 showed as revised.
 - Contribution schema v0.3 (draft): `work_type` for essays, fiction and other writing; phase `creation` and a `creative_task` vocabulary; `contribution_kind` (idea / selection / expression / review / verification) so that whose ideas a work carries is recorded apart from who wrote the words. `contribution_mapper.py check` reads v0.2 and v0.3. Example: `examples/creative-test-001.contribution.json`. From Auctora creative test 001.
 
 ### Fixed

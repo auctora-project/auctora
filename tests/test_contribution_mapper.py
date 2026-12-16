@@ -57,7 +57,7 @@ def test_unrelated_paragraph_with_shared_phrase_is_not_ai():
     idx = cm.Index(messages)
     text = ("We studied nurses in three hospitals; shift work is common there too, but our "
             "focus was medication errors during handover and how teams communicate them.")
-    origin, score, _ = cm.classify(idx.scores(text), messages)
+    origin, score, _, _ = cm.classify(idx.scores(text), messages)
     assert origin in ("no_record", "ai_influenced") and score < cm.BANDS[1][1]
 
 
@@ -201,3 +201,30 @@ def test_report_v03_record(mapping, work_type):
             assert c["phase"] == "creation" and "stm_category" not in c
         else:
             assert c["stm_category"] == "drafting"
+
+
+def _msgs(*items):
+    return [{"role": r, "order": n, "content": c, "timestamp": f"2026-12-1{n}T00:00:00Z",
+             "message_index": n + 1, "entry_hash": f"e{n}"} for n, (r, c) in enumerate(items)]
+
+
+def test_paragraph_assembled_from_draft_and_later_edits_is_ai():
+    final = ("The ledger is append only and every entry is chained by hash to the one before. "
+             "Corrections are added as new records instead of rewriting old ones, and a daily "
+             "external timestamp anchors the head so anyone can check when it existed.")
+    draft = final.split("Corrections")[0] + "Mistakes are fixed in place by the maintainer."
+    edit = 'Replace "Mistakes are fixed in place" with: Corrections are added as new records instead of rewriting old ones, and a daily external timestamp anchors the head so anyone can check when it existed.'
+    messages = _msgs(("assistant", draft), ("assistant", edit))
+    idx = cm.Index(messages)
+    origin, score, ev, note = cm.classify(idx.scores(final), messages, idx)
+    assert origin == "ai_verbatim" and "assembled" in note and ev == [0, 1]
+
+
+def test_evidence_is_earliest_first_without_snapshot_duplicates():
+    text = "Auctora seals conversation logs so that anyone can verify who contributed what to a paper."
+    m = _msgs(("assistant", text), ("assistant", "Quoting the essay: " + text))
+    dup = dict(m[0], order=2, entry_hash="e-later-snapshot")  # same message, later snapshot
+    messages = m + [dup]
+    idx = cm.Index(messages)
+    origin, _, ev, _ = cm.classify(idx.scores(text), messages, idx)
+    assert origin == "ai_verbatim" and ev == [0, 1]
