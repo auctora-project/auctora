@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Command-line tools crashed on Korean Windows (cp949 console) when printing characters such as the em dash in a conversation title, whenever output was piped. They now replace characters the console cannot show. Found on the author's new laptop.
+
+### Changed
+- CI also runs on Windows.
+
 ## v0.2.2 — 2026-12-15
 
 DOI [10.5281/zenodo.25217714](https://doi.org/10.5281/zenodo.25217714).

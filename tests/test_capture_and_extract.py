@@ -158,3 +158,17 @@ def test_literal_tags_are_not_redactions():
     assert auctora.validate(upload) == []
     m1["literal_tags"] = {}          # without the literal count it is flagged
     assert any("[PATIENT_NAME] appears 1x" in p for p in auctora.validate(upload))
+
+
+def test_cli_survives_legacy_console_encoding(root, tmp_path):
+    """Korean Windows consoles use cp949, which has no em dash; output must not crash."""
+    import os
+    src = tmp_path / "conversations.json"
+    src.write_text(json.dumps(EXPORT), encoding="utf-8")
+    env = dict(os.environ, PYTHONIOENCODING="cp949")
+    r = subprocess.run([sys.executable, str(root / "tools/extract_claude_export.py"), str(src),
+                        "--title-contains", "auctora", "--project", "auctora",
+                        "--out-dir", str(tmp_path / "out")],
+                       capture_output=True, env=env)
+    assert r.returncode == 0, r.stderr.decode("cp949", "replace")
+    assert len(list((tmp_path / "out").iterdir())) == 2

@@ -6,9 +6,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
@@ -18,9 +19,11 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
       - name: Validate examples
+        shell: bash
         run: |
           python tools/auctora.py validate examples/sample-upload.json
           python tools/contribution_mapper.py check examples/contribution-example.json
-      - name: Verify ledger (if present)
+      - name: Verify ledger (chain and hashes; contents are encrypted)
+        shell: bash
         run: |
           if [ -f ledger/ledger.jsonl ]; then python tools/auctora.py verify; fi

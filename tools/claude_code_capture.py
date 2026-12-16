@@ -158,4 +158,12 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Consoles with a legacy code page (e.g. cp949 on Korean Windows) cannot
+    # print every character (such as an em dash in a conversation title).
+    # Replace what cannot be shown instead of crashing.
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main())

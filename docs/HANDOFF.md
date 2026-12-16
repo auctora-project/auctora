@@ -55,7 +55,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - `tools/extract_claude_export.py` — extract one or many conversations from a Claude export (zip, folder or conversations.json) locally; `tools/export_links.py` — open an organization export manifest's download links in the browser
 - `tools/claude_code_capture.py` + `.claude/settings.example.json` — auto-seal Claude Code sessions at SessionEnd (opt in: copy to `.claude/settings.local.json`; off by default so clones are never recorded)
 - `tools/contribution_mapper.py` — map / report / check / c2pa (manuscript paragraphs ↔ sealed messages)
-- `tests/` (pytest, 51 tests; grade cases extended) and `.github/workflows/tests.yml` (CI)
+- `tests/` (pytest, 52 tests) and `.github/workflows/tests.yml` (CI on Ubuntu and Windows)
 - `CITATION.cff`, `.zenodo.json`, `docs/RELEASE.md` — DOI release prep
 - `docs/proposal-v0.2.md` — snapshot of the public proposal for the release
 - `logs/` — per-session contribution summaries; `ledger/` — public ledger (hashes) and `ledger/disclosed/` (texts the author chose to publish); `ledger/objects/` is git-ignored
