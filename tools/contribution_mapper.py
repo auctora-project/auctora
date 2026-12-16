@@ -43,6 +43,8 @@ import auctora  # noqa: E402
 
 VERSION = "0.1"
 CONTRIB_SCHEMA = auctora.ROOT / "spec" / "contribution-v0.2.schema.json"
+CONTRIB_SCHEMAS = {v: auctora.ROOT / "spec" / f"contribution-v{v}.schema.json"
+                   for v in ("0.2", "0.3")}  # map/report still write 0.2
 BANDS = [("ai_verbatim", 0.80), ("ai_revised", 0.40), ("ai_influenced", 0.15)]
 HUMAN_FIRST = 0.40
 GRADE_ORDER = "ABCD"
@@ -411,7 +413,8 @@ def check_record(record: dict) -> list:
         import jsonschema
     except ImportError:
         return ["jsonschema is not installed: pip install jsonschema"]
-    v = jsonschema.Draft202012Validator(auctora.load_json(CONTRIB_SCHEMA))
+    schema = CONTRIB_SCHEMAS.get(str(record.get("schema_version")), CONTRIB_SCHEMA)
+    v = jsonschema.Draft202012Validator(auctora.load_json(schema))
     problems = [f"schema: {'/'.join(map(str, e.path)) or '(root)'}: {e.message}"
                 for e in sorted(v.iter_errors(record), key=lambda e: list(e.path))]
     if problems:

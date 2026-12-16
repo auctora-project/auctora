@@ -154,3 +154,11 @@ def test_cli_end_to_end(root, sealed, tmp_path):
     assert run("check", str(out / "contribution.json")).returncode == 0
     assert run("c2pa", str(out / "contribution.json"), "--out", str(tmp_path / "a.json")).returncode == 0
     assert json.loads((tmp_path / "a.json").read_text(encoding="utf-8"))["assertions"]
+
+
+def test_v03_creative_record_checks(root):
+    rec = json.loads((root / "examples" / "creative-test-001.contribution.json").read_text(encoding="utf-8"))
+    assert rec["schema_version"] == "0.3"
+    assert cm.check_record(rec) == []
+    bad = dict(rec, contributions=[dict(rec["contributions"][0], contribution_kind="vibes")])
+    assert cm.check_record(bad)

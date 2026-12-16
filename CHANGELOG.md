@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+### Added
+- Contribution schema v0.3 (draft): `work_type` for essays, fiction and other writing; phase `creation` and a `creative_task` vocabulary; `contribution_kind` (idea / selection / expression / review / verification) so that whose ideas a work carries is recorded apart from who wrote the words. `contribution_mapper.py check` reads v0.2 and v0.3. Example: `examples/creative-test-001.contribution.json`. From Auctora creative test 001.
+
 ### Fixed
+- The export extractor dropped what the AI sent to tools, keeping only `[tool call: name]`, so text the AI wrote through tools (document edits, file writes) never reached the sealed record and the mapper reported it as `no_record`. Tool-call inputs are now kept, written out as raw text so paragraphs stay matchable; tool results are still left out. The Claude Code capture no longer cuts tool inputs at 2,000 characters. Found when the mapper first ran on real data. Re-extract and seal again to get complete records.
+
 - Command-line tools crashed on Korean Windows (cp949 console) when printing characters such as the em dash in a conversation title, whenever output was piped. They now replace characters the console cannot show. Found on the author's new laptop.
 
 - Every file and process read/write now names UTF-8 explicitly; tests failed on the author's Korean Windows laptop where the default is cp949.

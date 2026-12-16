@@ -67,13 +67,38 @@ def load_conversations(path: Path) -> list:
     return _as_conversations(json.loads(path.read_text(encoding="utf-8")), path.name)
 
 
+def _strings(value, path=""):
+    """Yield (path, text) for every string inside a tool input, depth first."""
+    if isinstance(value, str):
+        if value.strip():
+            yield path, value
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            yield from _strings(v, f"{path}.{k}" if path else str(k))
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            yield from _strings(v, f"{path}[{i}]")
+
+
+def tool_call_text(name: str, tool_input) -> str:
+    """Render what the AI sent to a tool (document bodies, file contents,
+    commands, search queries). Strings are written out raw, not as JSON, so a
+    paragraph written with a tool keeps its line breaks and can be matched by
+    the contribution mapper. Tool *results* are never included here: they are
+    other people's text (search hits, fetched pages) or machine output."""
+    lines = [f"[tool call: {name}]"]
+    for path, text in _strings(tool_input if tool_input is not None else {}):
+        lines.append(f"[{path}]\n{text}" if "\n" in text or len(text) > 80 else f"[{path}] {text}")
+    return "\n".join(lines)
+
+
 def message_text(m: dict) -> str:
     parts = []
     for c in m.get("content") or []:
         if c.get("type") == "text" and c.get("text"):
             parts.append(c["text"])
         elif c.get("type") == "tool_use":
-            parts.append(f"[tool call: {c.get('name', '')}]")
+            parts.append(tool_call_text(c.get("name", ""), c.get("input")))
     return "\n\n".join(parts) if parts else (m.get("text") or "")
 
 
@@ -165,10 +190,10 @@ def build_upload(conv: dict, project: str, model: str) -> dict:
             "exported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         },
         "processing": {"filtered_by": "script", "capture": "export",
-                       "prompt_version": "extract-0.2", "part": 1, "total_parts": 1},
+                       "prompt_version": "extract-0.3", "part": 1, "total_parts": 1},
         "messages": messages,
         "redaction_summary": total,
-        "notes": "Extracted from an official Claude data export with automatic masking.",
+        "notes": "Extracted from an official Claude data export with automatic masking. Includes the inputs the AI sent to tools; tool results are left out.",
     }
 
 

@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract_claude_export import literal_tags, mask  # noqa: E402
+from extract_claude_export import literal_tags, mask, tool_call_text  # noqa: E402
 
 
 def block_text(content) -> str:
@@ -41,8 +41,7 @@ def block_text(content) -> str:
         if t == "text" and c.get("text"):
             parts.append(c["text"])
         elif t == "tool_use":
-            parts.append(f"[tool call: {c.get('name', '')}] "
-                         + json.dumps(c.get("input", {}), ensure_ascii=False)[:2000])
+            parts.append(tool_call_text(c.get("name", ""), c.get("input")))
         elif t == "tool_result":
             body = c.get("content")
             body = block_text(body) if isinstance(body, list) else str(body or "")
@@ -99,7 +98,7 @@ def transcript_to_upload(path: Path, session_id: str, project: str) -> dict:
             "exported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         },
         "processing": {"filtered_by": "script", "capture": "realtime_hook",
-                       "prompt_version": "cc-capture-0.1", "part": 1, "total_parts": 1},
+                       "prompt_version": "cc-capture-0.2", "part": 1, "total_parts": 1},
         "messages": messages,
         "redaction_summary": total,
         "notes": "Captured automatically from the local Claude Code transcript at session end.",

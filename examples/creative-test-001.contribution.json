@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.3",
+  "project_id": "auctora",
+  "work_type": "essay",
+  "manuscript": {
+    "title": "The Giant Has Changed / 거인이 바뀌었다",
+    "version": "2026-12-16"
+  },
+  "contributors": [
+    {
+      "id": "author-1",
+      "kind": "human",
+      "name": "Haeseong Han",
+      "orcid": "0009-0004-4982-1886"
+    },
+    {
+      "id": "claude-1",
+      "kind": "ai_model",
+      "provider": "Anthropic",
+      "model": "claude-opus-5-5",
+      "interface": "Claude"
+    }
+  ],
+  "contributions": [
+    {
+      "task": "Thesis, giant metaphor, tools-history and Riemann examples, research-as-sport contrast, conclusion",
+      "phase": "creation",
+      "creative_task": "premise",
+      "contribution_kind": "idea",
+      "contributor": "author-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1"
+    },
+    {
+      "task": "Supporting arguments: Auctora link, 'the opportunity moved' framing with the 300,000-line example, responsibility-based authorship stance",
+      "phase": "creation",
+      "creative_task": "argument",
+      "contribution_kind": "idea",
+      "contributor": "claude-1",
+      "level": "assisted",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1",
+      "note": "Proposed by the AI and approved by the author; the authorship stance answered the author's question 'can't AI be an author?'"
+    },
+    {
+      "task": "Approved the supporting arguments, the Auctora link and a gentle tone",
+      "phase": "creation",
+      "creative_task": "argument",
+      "contribution_kind": "selection",
+      "contributor": "author-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1",
+      "relation": {
+        "type": "reviewed",
+        "target_contributor": "claude-1"
+      }
+    },
+    {
+      "task": "Checked the Riemann reporting; proposed correcting 'solved it easily'",
+      "phase": "creation",
+      "creative_task": "fact_check",
+      "contribution_kind": "verification",
+      "contributor": "claude-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1"
+    },
+    {
+      "task": "Outline following the author's order of points",
+      "phase": "creation",
+      "creative_task": "structure",
+      "contribution_kind": "idea",
+      "contributor": "claude-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1"
+    },
+    {
+      "task": "Approved the outline",
+      "phase": "creation",
+      "creative_task": "structure",
+      "contribution_kind": "selection",
+      "contributor": "author-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1",
+      "relation": {
+        "type": "reviewed",
+        "target_contributor": "claude-1"
+      }
+    },
+    {
+      "task": "Wrote all sentences of the Korean essay from the author's notes",
+      "phase": "creation",
+      "creative_task": "drafting",
+      "contribution_kind": "expression",
+      "contributor": "claude-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1"
+    },
+    {
+      "task": "Accepted the draft unchanged",
+      "phase": "creation",
+      "creative_task": "revision",
+      "contribution_kind": "selection",
+      "contributor": "author-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1",
+      "relation": {
+        "type": "reviewed",
+        "target_contributor": "claude-1"
+      }
+    },
+    {
+      "task": "English translation",
+      "phase": "creation",
+      "creative_task": "translation",
+      "contribution_kind": "expression",
+      "contributor": "claude-1",
+      "level": "led",
+      "evidence": [
+        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1"
+    }
+  ],
+  "human_oversight": "full",
+  "review_status": "open_for_review",
+  "generated_by": "hand-written by Claude (Auctora session 003) from the source chat; replace with mapper output after sealing"
+}

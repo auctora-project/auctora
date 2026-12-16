@@ -172,3 +172,34 @@ def test_cli_survives_legacy_console_encoding(root, tmp_path):
                        capture_output=True, env=env)
     assert r.returncode == 0, r.stderr.decode("cp949", "replace")
     assert len(list((tmp_path / "out").iterdir())) == 2
+
+
+def test_tool_call_inputs_are_kept_and_results_left_out():
+    body = "# Title\n\nFirst paragraph written with a tool.\n\nSecond one, mail a@b.org."
+    conv = {"uuid": "c-tools", "name": "Auctora — creative test", "chat_messages": [
+        {"sender": "human", "created_at": "2026-12-16T00:00:00Z",
+         "content": [{"type": "text", "text": "Write the post."}]},
+        {"sender": "assistant", "created_at": "2026-12-16T00:00:05Z", "content": [
+            {"type": "text", "text": "Writing it."},
+            {"type": "tool_use", "name": "Write",
+             "input": {"file_path": "_posts/x.md", "content": body}},
+            {"type": "tool_use", "name": "mcp__Claude_Docs__batch",
+             "input": {"batch": [{"op": "replace", "markdown": "Doc paragraph."}]}},
+            {"type": "tool_result", "content": [{"type": "text", "text": "SEARCH HIT TEXT"}]}]},
+    ]}
+    upload = ex.build_upload(conv, "auctora", "")
+    text = upload["messages"][1]["content"]
+    assert "[tool call: Write]" in text
+    assert "First paragraph written with a tool.\n\nSecond one" in text  # raw, matchable
+    assert "[content]\n# Title" in text
+    assert "Doc paragraph." in text and "[batch[0].markdown]" in text
+    assert "SEARCH HIT TEXT" not in text
+    assert "[CONTACT]" in text and "a@b.org" not in text  # masking still applies
+    assert upload["processing"]["prompt_version"] == "extract-0.3"
+    assert auctora.validate(upload) == []
+
+
+def test_capture_keeps_long_tool_inputs_whole():
+    long = "\n\n".join(f"Paragraph {i} " + "x" * 200 for i in range(30))
+    text = cc.block_text([{"type": "tool_use", "name": "Write", "input": {"content": long}}])
+    assert "Paragraph 29" in text and "\\n" not in text

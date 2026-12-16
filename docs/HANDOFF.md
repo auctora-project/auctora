@@ -46,10 +46,11 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - Needed for the side track (small, do alongside v0.3): a `work_type` field (paper / prose / fiction / …) and a creative task vocabulary (e.g. premise, structure, character, drafting, dialogue, revision) next to the STM/CRediT vocabulary used for manuscripts. The paragraph mapper is reused as is.
 - **Video is deferred** (needs shot/clip units, generation records and edit timelines; revisit after the paper pilot, together with C2PA/CAWG).
 - Guardrail to state clearly for creative works: a record is not a "human-authored" certificate or a copyright judgment; `no_record` is never evidence of human authorship.
+- **Creative test 001 (2026-12-16):** blog essay "The Giant Has Changed / 거인이 바뀌었다" on https://auctora-project.github.io (blog repo `auctora-project/auctora-project.github.io`). The author gave the ideas in one message; the AI fact-checked, outlined and wrote every sentence; the author accepted it unchanged. Findings: (1) text matching alone would show the essay as `ai_verbatim` and hide whose ideas it carries, so contribution schema **v0.3 (draft)** adds `contribution_kind` (idea / selection / expression / review / verification), `work_type`, phase `creation` and a `creative_task` vocabulary; (2) the post's contribution note first credited the AI with no ideas, while the AI had proposed three supporting arguments the author approved; corrected in session 003 (author approved; essay text unchanged); (3) the extractor dropped tool-call inputs, so text the AI wrote with tools (Docs, Write) was missing from sealed records; fixed in `extract-0.3` / `cc-capture-0.2`.
 
 ## Repository map
 
-- `spec/` — upload schema v0.2, contribution schema v0.2 (v0.1 kept), C2PA assertion draft
+- `spec/` — upload schema v0.2, contribution schema v0.2 (current; v0.1 kept) and v0.3 (draft: creative works, `contribution_kind`), C2PA assertion draft
 - `prompts/filter-v0.2.md` — masking prompt for a user's own AI
 - `tools/auctora.py` — validate / seal (optionally `--encrypt-to`, `--objects`) / verify (`--identity` to open encrypted objects) / disclose (whole conversation or `--messages`)
 - `tools/extract_claude_export.py` — extract one or many conversations from a Claude export (zip, folder or conversations.json) locally; `tools/export_links.py` — open an organization export manifest's download links in the browser
@@ -89,7 +90,9 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Next week: contact 3–4 related projects (Provenrail, cowriting-editor, DraftMarks authors, AI Provenance Passport). Drafts for the author to review and send: https://claude.ai/artifact/TrXJM5UqyEFqNL3fSAuUGd (Provenrail draft saved unsent in the author's Gmail)
 - [ ] January: contact Partnership on AI, C2PA (CAWG) and STM with prototype, assertion draft and early pilot data
 - [ ] February: v0.3 from pilot feedback; short preprint on results
-- [ ] Side track: add `work_type` and a creative task vocabulary to the contribution schema (v0.3); run the first creative test session with the author and map it
+- [x] Side track: contribution schema v0.3 draft (`work_type`, `creative_task`, `contribution_kind`); creative test 001 run and recorded by hand in `examples/creative-test-001.contribution.json` (grade D) (session 003)
+- [ ] **Re-seal with the fixed extractor (`extract-0.3`, keeps tool-call inputs):** sessions 002, 003 and creative test 001 were sealed on 2026-12-16 with `extract-0.2`, which dropped the text the AI wrote through tools. Re-extract and seal again (append-only: the old snapshots stay), then run the mapper on the public proposal and on the creative-test essay
+- [ ] Mapper: write v0.3 records (`work_type`, and leave `contribution_kind` = idea/selection for people to fill in, since text matching only sees expression); then replace the hand-written creative-test record with mapper output and update the blog's contribution note
 - [ ] Later: video works (spec draft after the paper pilot)
 - [ ] Later: medical/patient-data use (HIPAA review, server-side PHI filtering)
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
