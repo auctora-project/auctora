@@ -44,7 +44,7 @@ import auctora  # noqa: E402
 VERSION = "0.1"
 CONTRIB_SCHEMA = auctora.ROOT / "spec" / "contribution-v0.2.schema.json"
 CONTRIB_SCHEMAS = {v: auctora.ROOT / "spec" / f"contribution-v{v}.schema.json"
-                   for v in ("0.2", "0.3")}  # map/report still write 0.2
+                   for v in ("0.2", "0.3")}  # report writes 0.3 with --work-type
 BANDS = [("ai_verbatim", 0.80), ("ai_revised", 0.40), ("ai_influenced", 0.15)]
 HUMAN_FIRST = 0.40
 GRADE_ORDER = "ABCD"
@@ -256,7 +256,12 @@ def weakest(grades) -> str:
     return max(grades, key=GRADE_ORDER.index)
 
 
-def build_record(mapping: dict, author: str, oversight: str, orcid: str = "") -> dict:
+def build_record(mapping: dict, author: str, oversight: str, orcid: str = "",
+                 work_type: str = "") -> dict:
+    """Write a v0.2 record, or a v0.3 record when work_type is given. Text matching
+    only sees who wrote the words, so v0.3 lines are contribution_kind
+    "expression" (or "review" for revisions); ideas and selections are left for
+    people to add."""
     convs = mapping["conversations"]
     ai_ids, groups = {}, defaultdict(lambda: {"paragraphs": [], "evidence": {}})
     human = {"id": "author-1", "kind": "human"}
@@ -304,9 +309,11 @@ def build_record(mapping: dict, author: str, oversight: str, orcid: str = "") ->
     contributions = []
     for (who, level, role, revised, origin), g in sorted(groups.items(), key=lambda kv: kv[0][:3]):
         evidence = list(g["evidence"].values())
+        drafting = role == "writing-original-draft"
         line = {
-            "task": "Drafting manuscript text" if role == "writing-original-draft"
-                    else "Revising AI-drafted text",
+            "task": ("Drafting manuscript text" if drafting else "Revising AI-drafted text")
+                    if work_type in ("", "paper") else
+                    ("Drafting text" if drafting else "Revising AI-drafted text"),
             "phase": "manuscript",
             "stm_category": "drafting",
             "credit_role": role,
@@ -320,10 +327,16 @@ def build_record(mapping: dict, author: str, oversight: str, orcid: str = "") ->
         }
         if revised:
             line["relation"] = {"type": "revised", "target_contributor": revised}
+        if work_type:
+            line["contribution_kind"] = "expression" if drafting else "review"
+            if work_type != "paper":  # STM and CRediT describe paper manuscripts
+                line["phase"] = "creation"
+                line["creative_task"] = "drafting" if drafting else "revision"
+                del line["stm_category"], line["credit_role"]
         contributions.append(line)
 
     record = {
-        "schema_version": "0.2",
+        "schema_version": "0.3" if work_type else "0.2",
         "project_id": mapping["project_id"] or "unknown",
         "manuscript": {"sha256": mapping["manuscript"]["sha256"],
                        "title": mapping["manuscript"]["file"]},
@@ -333,6 +346,8 @@ def build_record(mapping: dict, author: str, oversight: str, orcid: str = "") ->
         "review_status": "draft",
         "generated_by": f"contribution_mapper {VERSION}",
     }
+    if work_type:
+        record["work_type"] = work_type
     if mapping["ledger"]["head"]:
         record["ledger"] = {"head": mapping["ledger"]["head"],
                             "entries": mapping["ledger"]["entries"]}
@@ -506,6 +521,9 @@ def main(argv=None) -> int:
     r.add_argument("--human-oversight", required=True,
                    choices=["full", "partial", "final_review_only", "none"])
     r.add_argument("--out-dir", required=True)
+    r.add_argument("--work-type", default="",
+                   choices=["", "paper", "essay", "prose", "fiction", "script", "poetry", "other"],
+                   help="write a v0.3 record for this kind of work (default: v0.2 paper record)")
     c = sub.add_parser("check")
     c.add_argument("record")
     k = sub.add_parser("c2pa")
@@ -525,7 +543,7 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "report":
         mapping = auctora.load_json(Path(a.mapping))
-        record = build_record(mapping, a.author, a.human_oversight, a.orcid)
+        record = build_record(mapping, a.author, a.human_oversight, a.orcid, a.work_type)
         problems = check_record(record)
         out = Path(a.out_dir)
         write(out / "contribution.json", json.dumps(record, ensure_ascii=False, indent=2) + "\n")

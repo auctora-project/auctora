@@ -187,3 +187,17 @@ def test_text_written_through_a_tool_call_is_matched(root, tmp_path):
     ms.write_text("# Summary\n\n" + para + "\n", encoding="utf-8")
     m = cm.build_mapping(ms, ledger, "", False)
     assert m["paragraphs"][0]["origin"] == "ai_verbatim"
+
+
+@pytest.mark.parametrize("work_type", ["essay", "paper"])
+def test_report_v03_record(mapping, work_type):
+    record = cm.build_record(mapping, "Example Author", "full", work_type=work_type)
+    assert record["schema_version"] == "0.3" and record["work_type"] == work_type
+    assert cm.check_record(record) == []
+    kinds = {c["contribution_kind"] for c in record["contributions"]}
+    assert kinds <= {"expression", "review"}  # text matching never claims ideas
+    for c in record["contributions"]:
+        if work_type == "essay":
+            assert c["phase"] == "creation" and "stm_category" not in c
+        else:
+            assert c["stm_category"] == "drafting"
