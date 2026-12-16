@@ -37,6 +37,16 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - **Pace (author, session 002): compressed timeline.** Export and seal now instead of waiting for month end; contact related projects in parallel with development.
 - Zenodo/CFF creators list humans only, and AI contribution is stated in the description and in `logs/`.
 
+## Scope: creative works (author, 2026-12-15)
+
+*Decided in a separate chat and recorded in the Project copy of this file; synced into the repository on 2026-12-16.*
+
+- **Research papers stay the main track.** Pilots, outreach and the mapper roadmap are unchanged.
+- **Prose and fiction are a side track, tested by dogfooding:** the author writes short pieces with Claude in this or other sessions, and those sessions are sealed and mapped like the paper sessions. Name such chats "Auctora — creative test …" so batch extraction finds them.
+- Needed for the side track (small, do alongside v0.3): a `work_type` field (paper / prose / fiction / …) and a creative task vocabulary (e.g. premise, structure, character, drafting, dialogue, revision) next to the STM/CRediT vocabulary used for manuscripts. The paragraph mapper is reused as is.
+- **Video is deferred** (needs shot/clip units, generation records and edit timelines; revisit after the paper pilot, together with C2PA/CAWG).
+- Guardrail to state clearly for creative works: a record is not a "human-authored" certificate or a copyright judgment; `no_record` is never evidence of human authorship.
+
 ## Repository map
 
 - `spec/` — upload schema v0.2, contribution schema v0.2 (v0.1 kept), C2PA assertion draft
@@ -52,7 +62,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 
 ## Session conventions
 
-1. Start each session by reading this file and the latest `logs/session-*.md`.
+1. Start each session by reading this file and the latest `logs/session-*.md`. The Project copy of this file (claude.ai Project "Auctora", `claude/HANDOFF.md`) can be edited from other chats: if it is newer than the repository copy, merge it in first.
 2. Name claude.ai chats "Auctora — …" so monthly batch extraction can find them.
 3. At session end, write `logs/session-NNN.md` (task | author | AI | AI role) and update this file's "Decisions" and "Next steps".
 4. Commit as `Claude (AI, Auctora session NNN) <noreply@anthropic.com>` and say in the message that it was written at the author's direction.
@@ -68,7 +78,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [x] Confirmed originals handling and the grade A definition; `grade_for()` and the upload schema updated (session 002)
 - [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
 - [x] Session 001 sealed encrypted (grade C) from the author's PC; key backup verified by decrypting it (session 002)
-- [ ] Next seal (when the AI reminds): new export → extract `e7d19037-54be-4f41-b6b8-d43ded3b57c8` (session 002 snapshot) → seal encrypted
+- [ ] Next seal (when the AI reminds): new export → extract `e7d19037-54be-4f41-b6b8-d43ded3b57c8` (session 002 snapshot) and any "Auctora — creative test …" chats → seal encrypted
 - [ ] Anchor `ledger/HEAD.txt` with OpenTimestamps (`pip install opentimestamps-client`, `ots stamp ledger/HEAD.txt`; commit the `.ots` file)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix
 - [x] Proposal doc renamed to "Auctora proposal…"; TRAIL-AI added to related work (session 002)
@@ -76,9 +86,11 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
 - [ ] Mapper v0.2: handle tracked changes/DOCX input, compare manuscript versions over time (timeline anomaly signals), and make the thresholds configurable and calibrated on real data
 - [ ] By end of December: publish a pilot call; recruit 5–10 pilot users from non-sensitive fields (CS/AI, social science, meta-research); apply for Anthropic AI for Science credits
-- [ ] Next week: contact 3–4 related projects (Provenrail, cowriting-editor, DraftMarks authors, AI Provenance Passport). Drafts for the author to review and send: https://claude.ai/artifact/TrXJM5UqyEFqNL3fSAuUGd
+- [ ] Next week: contact 3–4 related projects (Provenrail, cowriting-editor, DraftMarks authors, AI Provenance Passport). Drafts for the author to review and send: https://claude.ai/artifact/TrXJM5UqyEFqNL3fSAuUGd (Provenrail draft saved unsent in the author's Gmail)
 - [ ] January: contact Partnership on AI, C2PA (CAWG) and STM with prototype, assertion draft and early pilot data
 - [ ] February: v0.3 from pilot feedback; short preprint on results
+- [ ] Side track: add `work_type` and a creative task vocabulary to the contribution schema (v0.3); run the first creative test session with the author and map it
+- [ ] Later: video works (spec draft after the paper pilot)
 - [ ] Later: medical/patient-data use (HIPAA review, server-side PHI filtering)
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
 - [x] v0.2.1 released (security fix, encrypted sealing, disclosure); concept DOI 10.5281/zenodo.25151873 in README/CITATION.cff (session 002)

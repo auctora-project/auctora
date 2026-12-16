@@ -36,6 +36,7 @@
 | Grade A and originals | Confirmed both as proposed | Implemented `export_matched` and the A-grade rule; updated HANDOFF | Shared |
 | Outreach contacts | Asked to save the Provenrail email as a Gmail draft | Found public contacts (no guessed addresses); saved the draft unsent | Led |
 | Stage 1 wrap-up | Approved the three remaining stage-1 items | Renamed the proposal doc; added TRAIL-AI; prepared v0.2.2 (version, CHANGELOG, release notes) | Led |
+| HANDOFF sync | Decided in another chat (2026-12-15) to add prose/fiction as a dogfooded side track and defer video | Found the Project copy of HANDOFF newer than the repository copy and merged it in; added a convention to check for this | Assisted |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded
