@@ -81,9 +81,9 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Before disclosing sessions 001–002: list names/organizations the regex masking misses (e.g. other org names mentioned in session 002) for the author to review
 - [x] Session 001 sealed encrypted (grade C) from the author's PC; key backup verified by decrypting it (session 002)
 - [x] 2026-12-16 (new laptop): sealed snapshots of session 002 (182 messages), session 003 (10) and creative test 001 (8), encrypted with `extract-0.2`; ledger head `0db07ccb…` (286 entries); objects pushed to the private ledger repo
-- [ ] Next seal (when the AI reminds): new export → extract the Auctora chats (session 002 `e7d19037-54be-4f41-b6b8-d43ded3b57c8`, session 003 `0c196f9b-77c2-40a6-b04b-6729b2425a86`, creative test 001 `af404c75-c1ed-3a19-8222-a2f2b06d28ec`, now titled "AI as research partner") → seal encrypted
+- [ ] Next seal (when the AI reminds): new export → extract the open Auctora chats (session 003 `0c196f9b-77c2-40a6-b04b-6729b2425a86`, and any new creative tests) → seal encrypted → stamp the new head
 - [x] 2026-12-16: anchored head `0db07ccb…` via the opentimestamps.org web page (the `ots` CLI is unreliable on Windows); `ledger/HEAD.txt.ots` committed
-- [ ] From 2026-12-17: upgrade `ledger/HEAD.txt.ots` to the complete Bitcoin proof (opentimestamps.org → upload `.ots` with `HEAD.txt`) and commit it; after each later seal, stamp the new head the same way (git history keeps each head with its `.ots`)
+- [ ] From 2026-12-17: upgrade `ledger/HEAD.txt.ots` (now for head `142a3b15…`) to the complete Bitcoin proof (opentimestamps.org → upload `.ots` with `HEAD.txt`) and commit it; after each later seal, stamp the new head the same way (git history keeps each head with its `.ots`)
 - [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix. The first run (2026-12-16, session 002, on `extract-0.2` snapshots) showed 40 of 49 paragraphs as `no_record` because of the tool-call bug; that matrix is not to be published
 - [x] Proposal doc renamed to "Auctora proposal…"; TRAIL-AI added to related work (session 002)
 - [x] v0.2.2 released by the author; DOI 10.5281/zenodo.25217714 (session 002)
@@ -94,8 +94,9 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] January: contact Partnership on AI, C2PA (CAWG) and STM with prototype, assertion draft and early pilot data
 - [ ] February: v0.3 from pilot feedback; short preprint on results
 - [x] Side track: contribution schema v0.3 draft (`work_type`, `creative_task`, `contribution_kind`); creative test 001 run and recorded by hand in `examples/creative-test-001.contribution.json` (grade D) (session 003)
-- [ ] **Re-seal with the fixed extractor (`extract-0.3`, keeps tool-call inputs):** session 001 (sealed 2026-12-14; the proposal was mostly written there through Docs tool calls) and sessions 002, 003 and creative test 001 (sealed 2026-12-16) were all sealed with `extract-0.2`, which dropped the text the AI wrote through tools. Re-extract and seal again (append-only: the old snapshots stay), then run the mapper on the public proposal and on the creative-test essay
-- [ ] Mapper: write v0.3 records (`work_type`, and leave `contribution_kind` = idea/selection for people to fill in, since text matching only sees expression); then replace the hand-written creative-test record with mapper output and update the blog's contribution note
+- [x] 2026-12-16: re-sealed sessions 001 (82 messages), 002 (206, final), 003 (14) and creative test 001 (20) with `extract-0.3` (keeps tool-call inputs); ledger head `142a3b15…` (612 entries), stamped on opentimestamps.org; objects in the private repo. The earlier `extract-0.2` snapshots stay in the ledger
+- [x] Mapper writes v0.3 records with `report --work-type`; creative test 001 record is now grade C (`examples/creative-test-001.contribution.json`: mapper found 17/17 paragraphs nearly verbatim AI text; idea/selection/verification lines added by hand from the sealed messages); blog note updated (session 003)
+- [ ] Mapper on the public proposal (`docs/proposal-v0.2.md`) against the `extract-0.3` snapshots; review the matrix with the author before publishing
 - [ ] Later: video works (spec draft after the paper pilot)
 - [ ] Later: medical/patient-data use (HIPAA review, server-side PHI filtering)
 - [ ] Add "signed single-conversation export" as the first ask to AI providers

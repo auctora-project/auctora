@@ -3,8 +3,17 @@
   "project_id": "auctora",
   "work_type": "essay",
   "manuscript": {
-    "title": "The Giant Has Changed / 거인이 바뀌었다",
-    "version": "2026-12-16"
+    "title": "거인이 바뀌었다 (The Giant Has Changed), Korean original",
+    "version": "2026-12-16",
+    "sha256": "73b76e5f8f33f4f5a8c9f80a5f52ffe603976ceedfaea3829252006c95f89d2c"
+  },
+  "ledger": {
+    "head": "142a3b1595b55836f3126fa24e646a31fb5216af90b2075eb5ace182eed79dbf",
+    "entries": 612,
+    "location": "https://github.com/auctora-project/auctora/tree/main/ledger",
+    "anchors": [
+      "ledger/HEAD.txt.ots"
+    ]
   },
   "contributors": [
     {
@@ -30,36 +39,63 @@
       "contributor": "author-1",
       "level": "led",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 5,
+          "entry_hash": "ca0330cc1ea7788942f9fa677c8dc15b5e5ae87310b97dd852baf2257862f79f",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
+      "evidence_grade": "C",
       "proposed_by": "claude-1"
     },
     {
-      "task": "Supporting arguments: Auctora link, 'the opportunity moved' framing with the 300,000-line example, responsibility-based authorship stance",
+      "task": "Supporting arguments: the Auctora link, 'the opportunity moved' framing with the 300,000-line example, and the responsibility-based authorship stance",
       "phase": "creation",
       "creative_task": "argument",
       "contribution_kind": "idea",
       "contributor": "claude-1",
       "level": "assisted",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 6,
+          "entry_hash": "1902b4af21d89b6db11d87cc4d3564fcbb3c5addf02bca5dc97766e838af0997",
+          "grade": "C"
+        },
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 8,
+          "entry_hash": "9bf5e82631335f5740f9793e4b4c19acdb797b4c52ca2e951433f272c188e863",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
+      "evidence_grade": "C",
       "proposed_by": "claude-1",
-      "note": "Proposed by the AI and approved by the author; the authorship stance answered the author's question 'can't AI be an author?'"
+      "note": "The Auctora link was proposed in message 6; the other two first appear in the draft (message 8). The authorship stance answered the author's question in message 7."
     },
     {
-      "task": "Approved the supporting arguments, the Auctora link and a gentle tone",
+      "task": "Chose to link Auctora and a gentle tone; asked for the draft; accepted the supporting arguments",
       "phase": "creation",
       "creative_task": "argument",
       "contribution_kind": "selection",
       "contributor": "author-1",
       "level": "led",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 7,
+          "entry_hash": "182f90be3f4c4b8f377e5e491e63a69f422cb6abc7c349295dc19617e478b482",
+          "grade": "C"
+        },
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 9,
+          "entry_hash": "468de8a4a845a61f4dbd660b151eb6791a0f8eb9c510c3ac99d0fcc0eb885946",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
+      "evidence_grade": "C",
       "proposed_by": "claude-1",
       "relation": {
         "type": "reviewed",
@@ -67,16 +103,21 @@
       }
     },
     {
-      "task": "Checked the Riemann reporting; proposed correcting 'solved it easily'",
+      "task": "Checked the Riemann reporting and proposed correcting 'solved it easily'",
       "phase": "creation",
       "creative_task": "fact_check",
       "contribution_kind": "verification",
       "contributor": "claude-1",
       "level": "led",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 6,
+          "entry_hash": "1902b4af21d89b6db11d87cc4d3564fcbb3c5addf02bca5dc97766e838af0997",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
+      "evidence_grade": "C",
       "proposed_by": "claude-1"
     },
     {
@@ -87,40 +128,110 @@
       "contributor": "claude-1",
       "level": "led",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 6,
+          "entry_hash": "1902b4af21d89b6db11d87cc4d3564fcbb3c5addf02bca5dc97766e838af0997",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
+      "evidence_grade": "C",
       "proposed_by": "claude-1"
     },
     {
-      "task": "Approved the outline",
-      "phase": "creation",
-      "creative_task": "structure",
-      "contribution_kind": "selection",
-      "contributor": "author-1",
-      "level": "led",
-      "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
-      ],
-      "evidence_grade": "D",
-      "proposed_by": "claude-1",
-      "relation": {
-        "type": "reviewed",
-        "target_contributor": "claude-1"
-      }
-    },
-    {
-      "task": "Wrote all sentences of the Korean essay from the author's notes",
+      "task": "Wrote all 17 paragraphs of the Korean essay",
       "phase": "creation",
       "creative_task": "drafting",
       "contribution_kind": "expression",
       "contributor": "claude-1",
       "level": "led",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 8,
+          "entry_hash": "9bf5e82631335f5740f9793e4b4c19acdb797b4c52ca2e951433f272c188e863",
+          "grade": "C"
+        },
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 18,
+          "entry_hash": "2a45170c3534667acca6f7123f841538543fafc7179af128e015bab3a319e2d2",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
-      "proposed_by": "claude-1"
+      "evidence_grade": "C",
+      "proposed_by": "system",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "sha256": "c020efb91c64b8cb5e54f1413a8fefbdc0e84d5e06a9ae1edb949a5c529f5c91"
+        },
+        {
+          "id": "p2",
+          "sha256": "542af213e7f32a48d323e3ec879cf83a75b102eb4a5e546f91665cbf2704da22"
+        },
+        {
+          "id": "p3",
+          "sha256": "230297b48c47faefd22b35d6c6fe9623000a2c405d4801e6476d8566730acdfc"
+        },
+        {
+          "id": "p4",
+          "sha256": "904396eaeb5316cdbeeb8462da122f3070d81b8aae219259306b6c8cb62d2b4b"
+        },
+        {
+          "id": "p5",
+          "sha256": "5efc1b17a3c127315da1d76f75456ebaf5ad787b02ae8da439703ce9819a2bfa"
+        },
+        {
+          "id": "p6",
+          "sha256": "1bfcd17307bf6de71ebeaca41a9195a8abaeb151b60166be6cb5c6f070414246"
+        },
+        {
+          "id": "p7",
+          "sha256": "6528a456892c6b2e9f4c21890e13c8badf72e19b1d35c4e2564dcc2e3fdd10f3"
+        },
+        {
+          "id": "p8",
+          "sha256": "09e1e8210c9941157df36c6704b0bd7c4421083a022979e547cbab11f622f5ab"
+        },
+        {
+          "id": "p9",
+          "sha256": "9ee714ddbc40f73912f5ae1c8d340be166c1638508474d18c698412941a97ea6"
+        },
+        {
+          "id": "p10",
+          "sha256": "7844e1343a5b7c4fc074e5b58880d0977fc82fbf06ce4785ccaf2ef5b2ca89c1"
+        },
+        {
+          "id": "p11",
+          "sha256": "0565e807941c6b10a2cf22fe43cd7d732cb2a50bbd7d95e8fb95c8b399e99c6a"
+        },
+        {
+          "id": "p12",
+          "sha256": "24e09d2d40e62f19f5371af641c57df9cbde3370921850b4bfccebe719ce58d4"
+        },
+        {
+          "id": "p13",
+          "sha256": "d18f68809291164b3a8e04ba3b669612d9547390117488ca126fe8924a469892"
+        },
+        {
+          "id": "p14",
+          "sha256": "1edcaeb473d1f0167b89c197c737090693419efd30c06602314e00f13d85c25d"
+        },
+        {
+          "id": "p15",
+          "sha256": "ed3c47d6b2309de380f995f5b835aa311f60ff1aa7fbfd3dfad3ddc50da050cc"
+        },
+        {
+          "id": "p16",
+          "sha256": "714c4dc823217fe730e24d7e91618a1eda6fc0ef34d3ed10a4a2a785496d0d1f"
+        },
+        {
+          "id": "p17",
+          "sha256": "eff9c47991560e0ece6fbb75b2ec99f84995c2617b0304b87154c5b78d724cb8"
+        }
+      ],
+      "note": "Mapper: 17 of 17 paragraphs nearly verbatim AI text (match 1.00). A heading also matched a quotation in a later review chat (session 003); that is not authorship evidence and is left out."
     },
     {
       "task": "Accepted the draft unchanged",
@@ -130,9 +241,14 @@
       "contributor": "author-1",
       "level": "led",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 9,
+          "entry_hash": "468de8a4a845a61f4dbd660b151eb6791a0f8eb9c510c3ac99d0fcc0eb885946",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
+      "evidence_grade": "C",
       "proposed_by": "claude-1",
       "relation": {
         "type": "reviewed",
@@ -147,13 +263,18 @@
       "contributor": "claude-1",
       "level": "led",
       "evidence": [
-        "claude.ai chat af404c75-c1ed-3a19-8222-a2f2b06d28ec ('Auctora — creative test 001'), not yet sealed"
+        {
+          "object_hash": "2047551130a1a8587a557cee5fe1d740147b6d9a59fc827f418c11ba2c7c4313",
+          "message_index": 10,
+          "entry_hash": "478e78e583bdf006121e0f8ee5fdf08f4c2dfbc329244424dbed67c48ad508d5",
+          "grade": "C"
+        }
       ],
-      "evidence_grade": "D",
+      "evidence_grade": "C",
       "proposed_by": "claude-1"
     }
   ],
   "human_oversight": "full",
   "review_status": "open_for_review",
-  "generated_by": "hand-written by Claude (Auctora session 003) from the source chat; replace with mapper output after sealing"
+  "generated_by": "contribution_mapper (expression lines, --work-type essay) + idea/selection/verification lines added by Claude in Auctora session 003 from the sealed transcript"
 }
