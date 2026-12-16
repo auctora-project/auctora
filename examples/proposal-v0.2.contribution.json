@@ -1,0 +1,360 @@
+{
+  "schema_version": "0.3",
+  "project_id": "auctora",
+  "work_type": "paper",
+  "manuscript": {
+    "title": "Auctora proposal: open AI contribution records for research (v0.2 snapshot)",
+    "version": "v0.2",
+    "sha256": "2caa9d767133716e0e1425389eb82cfe459e7ab8dd80fb6719d06b14bd623639"
+  },
+  "ledger": {
+    "head": "142a3b1595b55836f3126fa24e646a31fb5216af90b2075eb5ace182eed79dbf",
+    "entries": 612,
+    "location": "https://github.com/auctora-project/auctora/tree/main/ledger",
+    "anchors": [
+      "ledger/HEAD.txt.ots"
+    ]
+  },
+  "contributors": [
+    {
+      "id": "author-1",
+      "kind": "human",
+      "name": "Haeseong Han",
+      "orcid": "0009-0004-4982-1886"
+    },
+    {
+      "id": "claude-1",
+      "kind": "ai_model",
+      "provider": "Anthropic",
+      "model": "claude-opus-5-5",
+      "interface": "Claude",
+      "operated_by": "author-1"
+    }
+  ],
+  "contributions": [
+    {
+      "task": "Problem and concept; phases and incentives; timeline-anomaly idea; multi-AI attribution; limits (other sessions, retyping)",
+      "phase": "manuscript",
+      "contribution_kind": "idea",
+      "contributor": "author-1",
+      "level": "led",
+      "evidence": [
+        "logs/session-001.md (AI-written summary, open for review)",
+        "logs/session-002.md (AI-written summary, open for review)"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1"
+    },
+    {
+      "task": "Landscape and policy research; design proposals (hash chain, WORM, anchoring, grades A-D, transparency score, schemas, C2PA/PAI positioning, conflict-of-interest safeguards)",
+      "phase": "manuscript",
+      "contribution_kind": "idea",
+      "contributor": "claude-1",
+      "level": "led",
+      "evidence": [
+        "logs/session-001.md (AI-written summary, open for review)",
+        "logs/session-002.md (AI-written summary, open for review)"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1"
+    },
+    {
+      "task": "Strategy and governance choices (release-first, US start, field-agnostic, sponsors, consortium handover, open review); approved the name and the v0.2 edits",
+      "phase": "manuscript",
+      "contribution_kind": "selection",
+      "contributor": "author-1",
+      "level": "led",
+      "evidence": [
+        "logs/session-001.md (AI-written summary, open for review)",
+        "logs/session-002.md (AI-written summary, open for review)"
+      ],
+      "evidence_grade": "D",
+      "proposed_by": "claude-1",
+      "relation": {
+        "type": "reviewed",
+        "target_contributor": "claude-1"
+      }
+    },
+    {
+      "task": "Wrote all 49 paragraphs (sessions 001 and 002)",
+      "phase": "manuscript",
+      "contribution_kind": "expression",
+      "contributor": "claude-1",
+      "level": "led",
+      "evidence": [
+        {
+          "object_hash": "f0bed6888ed38697ba372585e73bf0d1730874ecee2034f7ca8ae75ec695b859",
+          "message_index": 22,
+          "entry_hash": "70f87df58627a9c2c2d4797c770439ae3ad56aa9e86fc4a835b62059025d1e8d",
+          "grade": "C"
+        },
+        {
+          "object_hash": "49920092286cc272e3eb54da354af49367b08769488d89da8488c2c5d598c8c4",
+          "message_index": 32,
+          "entry_hash": "9798c7e7d357b56a046b2eb71add8bbbaeb8acbe0cd4acaf749c2148ff6a04fa",
+          "grade": "C"
+        },
+        {
+          "object_hash": "49920092286cc272e3eb54da354af49367b08769488d89da8488c2c5d598c8c4",
+          "message_index": 38,
+          "entry_hash": "e7c4cd7fe088da825f2dc55aee87401473b59f6f1cef47a53400d86b7041368d",
+          "grade": "C"
+        },
+        {
+          "object_hash": "49920092286cc272e3eb54da354af49367b08769488d89da8488c2c5d598c8c4",
+          "message_index": 44,
+          "entry_hash": "5e54131eda9d45b5155398809aa7e548d9664020e9d6747be61f51a57442cec5",
+          "grade": "C"
+        },
+        {
+          "object_hash": "f0bed6888ed38697ba372585e73bf0d1730874ecee2034f7ca8ae75ec695b859",
+          "message_index": 46,
+          "entry_hash": "0cb7d97e44469c6089e6a12e6e96beae64e0f5fe0cbc60b5a2054138b4b8bd26",
+          "grade": "C"
+        },
+        {
+          "object_hash": "f0bed6888ed38697ba372585e73bf0d1730874ecee2034f7ca8ae75ec695b859",
+          "message_index": 48,
+          "entry_hash": "b52491fbb45bede2007602f9dbadcb5eed4f7cb7f7db81f2116728117e53a2f9",
+          "grade": "C"
+        },
+        {
+          "object_hash": "f0bed6888ed38697ba372585e73bf0d1730874ecee2034f7ca8ae75ec695b859",
+          "message_index": 76,
+          "entry_hash": "e78c45605c19f9258cd9df1ca531a658211e2107dfca2cf978b2d2f2c68f3dee",
+          "grade": "C"
+        },
+        {
+          "object_hash": "f0bed6888ed38697ba372585e73bf0d1730874ecee2034f7ca8ae75ec695b859",
+          "message_index": 178,
+          "entry_hash": "17aef4ae716e7c7fef06d55fd742210c1e6a68526cb26057613caf29c02440d2",
+          "grade": "C"
+        },
+        {
+          "object_hash": "49920092286cc272e3eb54da354af49367b08769488d89da8488c2c5d598c8c4",
+          "message_index": 40,
+          "entry_hash": "6f2489532f8643e9ca7e80afdc80992e7fd10f17d848f3b0b049d9f3ada2e0af",
+          "grade": "C"
+        },
+        {
+          "object_hash": "f0bed6888ed38697ba372585e73bf0d1730874ecee2034f7ca8ae75ec695b859",
+          "message_index": 18,
+          "entry_hash": "bddd5f1747ef3d219a7d9de69272e7d82d8cbcd0e2bee59a75115986821ee0fb",
+          "grade": "C"
+        },
+        {
+          "object_hash": "49920092286cc272e3eb54da354af49367b08769488d89da8488c2c5d598c8c4",
+          "message_index": 36,
+          "entry_hash": "e9d3b8256303e3c1ad4df1559bb27618d1083829401bc3d58f2a77ee9e190381",
+          "grade": "C"
+        }
+      ],
+      "evidence_grade": "C",
+      "proposed_by": "system",
+      "stm_category": "drafting",
+      "credit_role": "writing-original-draft",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "sha256": "15d5fbd9bb187f57fc8b6ba82b602eabb8d69780c00c6783f9a3e7d62c51354c"
+        },
+        {
+          "id": "p2",
+          "sha256": "49f58907c27b4343fae4b25b48ec77ca247b6f0ac07930c6aaa6eeb722ab33ec"
+        },
+        {
+          "id": "p3",
+          "sha256": "08dc30a132df20baba3380febc50e81da7e25d3ae476135a870395a082396ea3"
+        },
+        {
+          "id": "p4",
+          "sha256": "ae70346f47d4caccde69c9c8273ae5f711b1c1b593121a68c1c4de6c6466fe95"
+        },
+        {
+          "id": "p5",
+          "sha256": "4579f4c7e9a3cdab29d0eace585828e006978b1d907c15c077dd3b394e396587"
+        },
+        {
+          "id": "p6",
+          "sha256": "1a5ed456562c7c0395851fb145fbaa11358cd08af06f27cd4058bb7d37fe6749"
+        },
+        {
+          "id": "p7",
+          "sha256": "4a7f86e1fe4e69bf57fa8dad975741acfb2e35cbe698600c28aefc0d5ee4cf85"
+        },
+        {
+          "id": "p8",
+          "sha256": "5457a127d08a0d793cd2dfe2d36662e28ba8949a6b3f872520d53ba334bf39a4"
+        },
+        {
+          "id": "p9",
+          "sha256": "180deb9f9d7cb6e69b6cff67a4d4cf6d90a69de8e5360bc1bfd7a1e377b0c8ff"
+        },
+        {
+          "id": "p10",
+          "sha256": "7fc1fad32615726676eb43ed02739bc0105748e7a06fbe14c53dbba3ad013b6b"
+        },
+        {
+          "id": "p11",
+          "sha256": "20cf7b1b103fb110d375ca24d0d414f35bfac4b9232d2bf702e7888ec16f359d"
+        },
+        {
+          "id": "p12",
+          "sha256": "735fcac9bac122ffaf823e74e3191e4e356a18141798cd7ac6d7774c909db796"
+        },
+        {
+          "id": "p13",
+          "sha256": "d9fb765739789e8de6ae2e7f827054e3f10432b789bb26bcb320b694c7faddbd"
+        },
+        {
+          "id": "p14",
+          "sha256": "51b1e72f45698896f0d6b16836741cd4a5be0ce7e6a83fddead60f440cb4446e"
+        },
+        {
+          "id": "p15",
+          "sha256": "1e08a14d7b3100090eda98bdf1e08348bceadd4564ed58f18eb3a01a6e6d5d04"
+        },
+        {
+          "id": "p16",
+          "sha256": "a75380011c15a00665ce56ed9a28e1d9071582f5beef92e6826d28d094c5fd74"
+        },
+        {
+          "id": "p17",
+          "sha256": "379ec3605919a1b315fa04258f448e4f14a5db92f54f761b97fce24c464ffe33"
+        },
+        {
+          "id": "p18",
+          "sha256": "d49072e26b5302b3ae96607618e80b9aee91327848c019c8ffb00152e6388d00"
+        },
+        {
+          "id": "p19",
+          "sha256": "af71c2740b190e5eeaec413164c6b1102e762bac5a20f455bad3d92ce0cf1099"
+        },
+        {
+          "id": "p20",
+          "sha256": "d9fbfba8ab8eb91f8f26fad7afa0f49a193603ab931b1419cbafd96b18c5673f"
+        },
+        {
+          "id": "p21",
+          "sha256": "c59d0ca2dea6d84d46f65430cc292f4cb64f4b972a4713f6ff943ba264b6af5c"
+        },
+        {
+          "id": "p22",
+          "sha256": "0333abdb05e14cc2e1908a5f23dbb4609c223eb3bcde0b9519dd9021116d0540"
+        },
+        {
+          "id": "p23",
+          "sha256": "c989a9425e3d755c9507f5ef9f2db09eae538d7a6aa25730c4ca50b7b06e20a7"
+        },
+        {
+          "id": "p24",
+          "sha256": "9ac43409cf2df00084b9c80639fa053b393a88e6aa02303eeba8a0babee17b3d"
+        },
+        {
+          "id": "p25",
+          "sha256": "83066d02b36e80af4aeceb9d959e970bc54e3c154ad8cd40fe9082fc8cac4cc8"
+        },
+        {
+          "id": "p26",
+          "sha256": "0f145d5976bdabe587db6b4598d22ba9696922ab663697ca4d850e0f478f7e33"
+        },
+        {
+          "id": "p27",
+          "sha256": "48aecaa6289de425470cf00da45e9c747608cdeba7c6a4dc282b0d5d4a610c67"
+        },
+        {
+          "id": "p28",
+          "sha256": "62a6a3a2ad6d7e30ea5a0aff5b5d99cb90cf3022fbeb9f6b6d519533ac14debe"
+        },
+        {
+          "id": "p29",
+          "sha256": "62b4d77b747d7c18e7cf373961a93a7d6acecb0580b945991073b62ddb1bd606"
+        },
+        {
+          "id": "p30",
+          "sha256": "27395c1009bb0255f3f921e7ea9e11efe0db20487ec1a3c4655d2dec085377b6"
+        },
+        {
+          "id": "p31",
+          "sha256": "ba4dbb95180a2be39cc05fda5b38314c679d4be5a739319b0e11bcd159e1b149"
+        },
+        {
+          "id": "p32",
+          "sha256": "79e217dff1ef20fbccaa8460df0984549a77785f32758cd1292ab4d33f0e8010"
+        },
+        {
+          "id": "p33",
+          "sha256": "c0543ac0f8ba75a9db8bfecd2efabbcf459f9b99fd79a319cb663f89d0dc7374"
+        },
+        {
+          "id": "p34",
+          "sha256": "e155662527f672ac436464f0b236f400519fb8d19ca06da58fae23b47ef77815"
+        },
+        {
+          "id": "p35",
+          "sha256": "66df58b2bdfd764fd30f63a118e553bff42c665333d131557facaaabf5fe447c"
+        },
+        {
+          "id": "p36",
+          "sha256": "35cc40fd7555411fb9cfb383283d860bd4d02a33a6c86806f7f662a02124f363"
+        },
+        {
+          "id": "p37",
+          "sha256": "b453f4c322054c4e8106161ff415fecaf7d62c472b29cea251847404d8a79b86"
+        },
+        {
+          "id": "p38",
+          "sha256": "ba866a585fea5318f6fdf5da9705b315600b1ffc4469f2b1039118242fce3309"
+        },
+        {
+          "id": "p39",
+          "sha256": "3f66ee7908caa1ff08302d3bc392a2ac2102336604e2a1fe8d8b1abdcfbc0061"
+        },
+        {
+          "id": "p40",
+          "sha256": "0be7c17acfc1e3c2ea31a1156e1381dbd9aab0f6889c31b2c89dd62e771abc48"
+        },
+        {
+          "id": "p41",
+          "sha256": "41d7139ed75264dee5109e233754079570a3183ba376bc228029222a93b21681"
+        },
+        {
+          "id": "p42",
+          "sha256": "cc75fabe50b2b379531932e6055b0c4bc45669a02916c2a57c01688c97306445"
+        },
+        {
+          "id": "p43",
+          "sha256": "1fbc5cc42839c60240eb1ced9708bfa5364b9cbcc2d1d5b4e770736c57b01641"
+        },
+        {
+          "id": "p44",
+          "sha256": "4eb84f07b9eb57ceb04736db3a03dbeb1eb4361793eba162df5ba04de300ea33"
+        },
+        {
+          "id": "p45",
+          "sha256": "1847eb47d4c647083e49112bd4b936fffacb99720cde13e3b505c78e9bb2bfe9"
+        },
+        {
+          "id": "p46",
+          "sha256": "1fbc5cc42839c60240eb1ced9708bfa5364b9cbcc2d1d5b4e770736c57b01641"
+        },
+        {
+          "id": "p47",
+          "sha256": "61d1fa940fd8f2e3f7af5642495176f160ba1ac89e7673430f76d94d9ea8697d"
+        },
+        {
+          "id": "p48",
+          "sha256": "84afa75f2dcf66953e552a02c7f8296a215106b9afe334474395d2920c25ed9f"
+        },
+        {
+          "id": "p49",
+          "sha256": "9d522821ad36f011e98153861de5036a18aeab095c848aa2abbb80791e61f535"
+        }
+      ],
+      "note": "Mapper 0.2 (2026-12-16): 47 of 49 paragraphs nearly verbatim AI text, several assembled from a draft and later AI edits. p1 (byline, 0.59) and p49 (source list, 0.46) were not fully matched; p1 is most likely rendered from the document's date and author blocks. The author states that he made no direct edits to the document (2026-12-16; self-report)."
+    }
+  ],
+  "human_oversight": "full",
+  "review_status": "open_for_review",
+  "generated_by": "contribution_mapper 0.2 (expression line) + idea/selection lines from the session logs, by Claude in Auctora session 003"
+}

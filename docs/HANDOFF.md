@@ -84,7 +84,7 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [ ] Next seal (when the AI reminds): new export → extract the open Auctora chats (session 003 `0c196f9b-77c2-40a6-b04b-6729b2425a86`, and any new creative tests) → seal encrypted → stamp the new head
 - [x] 2026-12-16: anchored head `0db07ccb…` via the opentimestamps.org web page (the `ots` CLI is unreliable on Windows); `ledger/HEAD.txt.ots` committed
 - [ ] From 2026-12-17: upgrade `ledger/HEAD.txt.ots` (now for head `142a3b15…`) to the complete Bitcoin proof (opentimestamps.org → upload `.ots` with `HEAD.txt`) and commit it; after each later seal, stamp the new head the same way (git history keeps each head with its `.ots`)
-- [ ] Dogfood the mapper: run it on the public proposal against the sealed session transcripts and publish the matrix. The first run (2026-12-16, session 002, on `extract-0.2` snapshots) showed 40 of 49 paragraphs as `no_record` because of the tool-call bug; that matrix is not to be published
+- [x] Dogfood the mapper on the public proposal (first run on `extract-0.2` snapshots showed 40 of 49 `no_record` from the tool-call bug and was not published; the `extract-0.3` run is published, see below)
 - [x] Proposal doc renamed to "Auctora proposal…"; TRAIL-AI added to related work (session 002)
 - [x] v0.2.2 released by the author; DOI 10.5281/zenodo.25217714 (session 002)
 - [ ] Move coding work to Claude Code on a PC so sessions are captured automatically (grade B); on that PC, copy `.claude/settings.example.json` to `.claude/settings.local.json` first
@@ -96,7 +96,8 @@ An open, field-agnostic system that turns real AI conversation logs into a verif
 - [x] Side track: contribution schema v0.3 draft (`work_type`, `creative_task`, `contribution_kind`); creative test 001 run and recorded by hand in `examples/creative-test-001.contribution.json` (grade D) (session 003)
 - [x] 2026-12-16: re-sealed sessions 001 (82 messages), 002 (206, final), 003 (14) and creative test 001 (20) with `extract-0.3` (keeps tool-call inputs); ledger head `142a3b15…` (612 entries), stamped on opentimestamps.org; objects in the private repo. The earlier `extract-0.2` snapshots stay in the ledger
 - [x] Mapper writes v0.3 records with `report --work-type`; creative test 001 record is now grade C (`examples/creative-test-001.contribution.json`: mapper found 17/17 paragraphs nearly verbatim AI text; idea/selection/verification lines added by hand from the sealed messages); blog note updated (session 003)
-- [ ] Mapper on the public proposal (`docs/proposal-v0.2.md`) against the `extract-0.3` snapshots; review the matrix with the author before publishing
+- [x] Mapper 0.2 on the public proposal (session 003): 47 of 49 paragraphs nearly verbatim AI text; p1 (byline, likely rendered from the doc's date/author blocks) and p49 (source list) partly matched; the author states he made no direct edits. Matrix in `docs/proposal-v0.2.matrix.md`, record in `examples/proposal-v0.2.contribution.json` (expression grade C; idea/selection lines grade D from the session logs). Mapper 0.2 fixed two flaws found on this run: AI edits made with find-and-replace looked like human revisions, and later quotations were listed as evidence
+- [ ] Mapper: explain partial matches (show uncovered words) so cases like p49 can be checked; skip byline/metadata lines; cite the messages where ideas and decisions were made (by index) instead of the session logs
 - [ ] Later: video works (spec draft after the paper pilot)
 - [ ] Later: medical/patient-data use (HIPAA review, server-side PHI filtering)
 - [ ] Add "signed single-conversation export" as the first ask to AI providers
