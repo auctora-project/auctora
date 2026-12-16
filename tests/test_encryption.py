@@ -15,14 +15,14 @@ pyrage = pytest.importorskip("pyrage")
 
 def run_cli(root, *args):
     return subprocess.run([sys.executable, str(root / "tools" / "auctora.py"), *args],
-                          capture_output=True, text=True)
+                          capture_output=True, encoding="utf-8", errors="replace")
 
 
 @pytest.fixture
 def key(tmp_path):
     ident = pyrage.x25519.Identity.generate()
     path = tmp_path / "auctora-key.txt"
-    path.write_text(f"# created: test\n{ident}\n")
+    path.write_text(f"# created: test\n{ident}\n", encoding="utf-8")
     return path, str(ident.to_public())
 
 
@@ -43,7 +43,7 @@ def test_encrypted_object_and_minimal_public_metadata(sealed_enc):
     assert (objects / f"{h}.json.age").exists()
     assert not list(ledger.rglob("*.json"))          # nothing in plaintext on the public side
     assert not (objects / f"{h}.json").exists()
-    text = (ledger / "ledger.jsonl").read_text()
+    text = (ledger / "ledger.jsonl").read_text(encoding="utf-8")
     assert "Secret title" not in text and "120 workers" not in text
     header = json.loads(text.splitlines()[0])
     assert header["object_encrypted"] is True
@@ -75,7 +75,7 @@ def test_verify_with_key_checks_contents(root, sealed_enc):
 def test_wrong_key_cannot_open(root, sealed_enc, tmp_path):
     ledger, objects, _, _ = sealed_enc
     other = tmp_path / "other.txt"
-    other.write_text(str(pyrage.x25519.Identity.generate()) + "\n")
+    other.write_text(str(pyrage.x25519.Identity.generate()) + "\n", encoding="utf-8")
     r = run_cli(root, "verify", "--ledger", str(ledger), "--objects", str(objects),
                 "--identity", str(other))
     assert r.returncode != 0 and "Could not decrypt" in (r.stdout + r.stderr)
@@ -90,9 +90,9 @@ def test_disclose_selected_messages(root, sealed_enc):
     assert [f.name for f in files] == [f"{h}.msg2.json"]
     r = run_cli(root, "verify", "--ledger", str(ledger))
     assert r.returncode == 0 and "1 disclosed message(s) match" in r.stdout
-    d = json.loads(files[0].read_text())
+    d = json.loads(files[0].read_text(encoding="utf-8"))
     d["content"] += " (edited)"
-    files[0].write_text(json.dumps(d))
+    files[0].write_text(json.dumps(d), encoding="utf-8")
     r = run_cli(root, "verify", "--ledger", str(ledger))
     assert r.returncode == 1 and "does not match the ledger" in r.stdout
 
@@ -134,12 +134,12 @@ def test_mapper_reads_encrypted_objects(root, tmp_path, key):
 def test_capture_hook_refuses_without_encryption(root, tmp_path):
     t = tmp_path / "s.jsonl"
     t.write_text(json.dumps({"type": "user", "timestamp": "2026-12-14T00:00:00Z",
-                             "message": {"content": "hello there"}}) + "\n")
+                             "message": {"content": "hello there"}}) + "\n", encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith("AUCTORA_")}
     r = subprocess.run([sys.executable, str(root / "tools/claude_code_capture.py"),
-                        "--transcript", str(t)], capture_output=True, text=True, env=env)
+                        "--transcript", str(t)], capture_output=True, encoding="utf-8", errors="replace", env=env)
     assert r.returncode == 0 and "nothing sealed" in r.stderr
     env.update(AUCTORA_ENCRYPT_TO="age1x", AUCTORA_OBJECTS=str(root / "ledger" / "objects"))
     r = subprocess.run([sys.executable, str(root / "tools/claude_code_capture.py"),
-                        "--transcript", str(t)], capture_output=True, text=True, env=env)
+                        "--transcript", str(t)], capture_output=True, encoding="utf-8", errors="replace", env=env)
     assert "outside this repository" in r.stderr

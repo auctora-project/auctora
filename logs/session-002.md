@@ -37,6 +37,7 @@
 | Outreach contacts | Asked to save the Provenrail email as a Gmail draft | Found public contacts (no guessed addresses); saved the draft unsent | Led |
 | Stage 1 wrap-up | Approved the three remaining stage-1 items | Renamed the proposal doc; added TRAIL-AI; prepared v0.2.2 (version, CHANGELOG, release notes) | Led |
 | HANDOFF sync | Decided in another chat (2026-12-15) to add prose/fiction as a dogfooded side track and defer video | Found the Project copy of HANDOFF newer than the repository copy and merged it in; added a convention to check for this | Assisted |
+| New laptop setup | Set up a new Windows laptop; ran the tests and reported two rounds of failures | Fixed a cp949 crash in the tools and default-encoding reads in the tests; added Windows CI and an EncodingWarning guard so this class of bug fails automatically | Shared |
 | Merge and review | Asked to merge into `main`; reviewed and approved the four decisions below | Merged; explained each decision in plain Korean with options and a recommendation | Assisted |
 
 ## Decisions recorded

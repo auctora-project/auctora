@@ -328,7 +328,7 @@ def verify_ledger(ledger_dir: Path, objects_dir: Path = None, identities=None):
         if n:
             notes.append(f"{n} disclosed message(s) match the ledger")
     head_file = ledger_dir / "HEAD.txt"
-    if head_file.exists() and head_file.read_text().split()[0] != prev:
+    if head_file.exists() and head_file.read_text(encoding="utf-8").split()[0] != prev:
         problems.append("HEAD.txt does not match the last entry")
     return not problems, problems, prev, len(entries), notes
 

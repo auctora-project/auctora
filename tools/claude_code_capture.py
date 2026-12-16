@@ -107,7 +107,7 @@ def transcript_to_upload(path: Path, session_id: str, project: str) -> dict:
 
 
 def run(cmd):
-    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
 
 
 def main() -> int:

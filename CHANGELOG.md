@@ -5,8 +5,10 @@
 ### Fixed
 - Command-line tools crashed on Korean Windows (cp949 console) when printing characters such as the em dash in a conversation title, whenever output was piped. They now replace characters the console cannot show. Found on the author's new laptop.
 
+- Every file and process read/write now names UTF-8 explicitly; tests failed on the author's Korean Windows laptop where the default is cp949.
+
 ### Changed
-- CI also runs on Windows.
+- CI also runs on Windows, and tests (including the tools they launch) fail on any I/O that relies on the platform's default encoding (`EncodingWarning`).
 
 ## v0.2.2 — 2026-12-15
 

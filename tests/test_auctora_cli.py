@@ -9,7 +9,7 @@ import auctora
 
 def run_cli(root, *args):
     return subprocess.run([sys.executable, str(root / "tools" / "auctora.py"), *args],
-                          capture_output=True, text=True)
+                          capture_output=True, encoding="utf-8", errors="replace")
 
 
 # --- validate -----------------------------------------------------------------
@@ -74,12 +74,12 @@ def test_seal_and_verify(root, tmp_path, sample_upload, write_json):
     r = run_cli(root, "seal", str(src), "--ledger", str(ledger))
     assert r.returncode == 0, r.stdout + r.stderr
     assert "grade C" in r.stdout
-    lines = (ledger / "ledger.jsonl").read_text().splitlines()
+    lines = (ledger / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(lines) == 1 + len(sample_upload["messages"])
     entries = [json.loads(l) for l in lines]
     assert entries[0]["prev_hash"] == auctora.GENESIS
     assert all(e["prev_hash"] == p["entry_hash"] for p, e in zip(entries, entries[1:]))
-    assert (ledger / "HEAD.txt").read_text().split()[0] == entries[-1]["entry_hash"]
+    assert (ledger / "HEAD.txt").read_text(encoding="utf-8").split()[0] == entries[-1]["entry_hash"]
 
     r = run_cli(root, "verify", "--ledger", str(ledger))
     assert r.returncode == 0 and "OK" in r.stdout
@@ -91,7 +91,7 @@ def test_seal_is_idempotent(root, tmp_path, sample_upload, write_json):
     run_cli(root, "seal", str(src), "--ledger", str(ledger))
     r = run_cli(root, "seal", str(src), "--ledger", str(ledger))
     assert "Already sealed" in r.stdout
-    assert len((ledger / "ledger.jsonl").read_text().splitlines()) == 3
+    assert len((ledger / "ledger.jsonl").read_text(encoding="utf-8").splitlines()) == 3
 
 
 def test_seal_refuses_invalid_unless_forced(root, tmp_path, sample_upload, write_json):
@@ -102,7 +102,7 @@ def test_seal_refuses_invalid_unless_forced(root, tmp_path, sample_upload, write
     assert r.returncode == 1 and not (ledger / "ledger.jsonl").exists()
     r = run_cli(root, "seal", str(src), "--ledger", str(ledger), "--force")
     assert r.returncode == 0
-    header = json.loads((ledger / "ledger.jsonl").read_text().splitlines()[0])
+    header = json.loads((ledger / "ledger.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert any("unmasked email" in w for w in header["validation_warnings"])
 
 
@@ -115,11 +115,11 @@ def _sealed(root, tmp_path, sample_upload, write_json):
 def test_verify_detects_edited_entry(root, tmp_path, sample_upload, write_json):
     ledger = _sealed(root, tmp_path, sample_upload, write_json)
     path = ledger / "ledger.jsonl"
-    lines = path.read_text().splitlines()
+    lines = path.read_text(encoding="utf-8").splitlines()
     e = json.loads(lines[1])
     e["role"] = "assistant"  # message 1 was sealed as "user"
     lines[1] = json.dumps(e)
-    path.write_text("\n".join(lines) + "\n")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     r = run_cli(root, "verify", "--ledger", str(ledger))
     assert r.returncode == 1 and "BROKEN at seq 2" in r.stdout
 
@@ -127,22 +127,22 @@ def test_verify_detects_edited_entry(root, tmp_path, sample_upload, write_json):
 def test_verify_detects_deleted_entry(root, tmp_path, sample_upload, write_json):
     ledger = _sealed(root, tmp_path, sample_upload, write_json)
     path = ledger / "ledger.jsonl"
-    lines = path.read_text().splitlines()
-    path.write_text("\n".join([lines[0], lines[2]]) + "\n")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    path.write_text("\n".join([lines[0], lines[2]]) + "\n", encoding="utf-8")
     assert run_cli(root, "verify", "--ledger", str(ledger)).returncode == 1
 
 
 def test_verify_detects_altered_object(root, tmp_path, sample_upload, write_json):
     ledger = _sealed(root, tmp_path, sample_upload, write_json)
     obj = next((ledger / "objects").iterdir())
-    obj.write_text(obj.read_text().replace("120 workers", "200 workers"))
+    obj.write_text(obj.read_text(encoding="utf-8").replace("120 workers", "200 workers"), encoding="utf-8")
     r = run_cli(root, "verify", "--ledger", str(ledger))
     assert r.returncode == 1 and "altered" in r.stdout
 
 
 def test_verify_detects_stale_head(root, tmp_path, sample_upload, write_json):
     ledger = _sealed(root, tmp_path, sample_upload, write_json)
-    (ledger / "HEAD.txt").write_text("f" * 64 + "\n")
+    (ledger / "HEAD.txt").write_text("f" * 64 + "\n", encoding="utf-8")
     r = run_cli(root, "verify", "--ledger", str(ledger))
     assert r.returncode == 1 and "HEAD.txt does not match" in r.stdout
 

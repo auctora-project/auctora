@@ -28,3 +28,12 @@ def write_json(tmp_path):
         path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
         return path
     return _write
+
+
+@pytest.fixture(autouse=True)
+def _utf8_child_output(monkeypatch):
+    """Child processes print UTF-8 so tests read the same output on every OS,
+    and fail on file I/O that relies on the platform's default encoding."""
+    monkeypatch.setenv("PYTHONIOENCODING", "utf-8")
+    monkeypatch.setenv("PYTHONWARNDEFAULTENCODING", "1")
+    monkeypatch.setenv("PYTHONWARNINGS", "error::EncodingWarning")

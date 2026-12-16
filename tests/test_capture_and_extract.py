@@ -47,7 +47,7 @@ def test_build_upload_is_valid():
 
 def _run_extract(root, *args):
     return subprocess.run([sys.executable, str(root / "tools" / "extract_claude_export.py"), *args],
-                          capture_output=True, text=True)
+                          capture_output=True, encoding="utf-8", errors="replace")
 
 
 def test_extract_from_zip_single(root, tmp_path):
@@ -57,14 +57,14 @@ def test_extract_from_zip_single(root, tmp_path):
     out = tmp_path / "one.json"
     r = _run_extract(root, str(z), "--conversation", "bbb", "--project", "auctora", "--out", str(out))
     assert r.returncode == 0, r.stdout + r.stderr
-    upload = json.loads(out.read_text())
+    upload = json.loads(out.read_text(encoding="utf-8"))
     assert upload["source"]["conversation_id"] == "bbb"
     assert "[SECRET]" in upload["messages"][0]["content"]
 
 
 def test_extract_batch_by_title_and_date(root, tmp_path):
     src = tmp_path / "conversations.json"
-    src.write_text(json.dumps(EXPORT))
+    src.write_text(json.dumps(EXPORT), encoding="utf-8")
     out_dir = tmp_path / "uploads"
     r = _run_extract(root, str(src), "--title-contains", "auctora", "--since", "2026-12-15",
                      "--project", "auctora", "--out-dir", str(out_dir))
@@ -74,7 +74,7 @@ def test_extract_batch_by_title_and_date(root, tmp_path):
 
 def test_extract_multiple_needs_out_dir(root, tmp_path):
     src = tmp_path / "conversations.json"
-    src.write_text(json.dumps(EXPORT))
+    src.write_text(json.dumps(EXPORT), encoding="utf-8")
     r = _run_extract(root, str(src), "--title-contains", "auctora", "--project", "x",
                      "--out", str(tmp_path / "o.json"))
     assert r.returncode == 1 and "use --out-dir" in r.stdout
@@ -94,7 +94,7 @@ def test_capture_transcript(tmp_path):
              {"type": "tool_result", "content": [{"type": "text", "text": "3 passed"}]}]}},
     ]
     path = tmp_path / "session.jsonl"
-    path.write_text("\n".join(json.dumps(r) for r in records) + "\nnot json\n")
+    path.write_text("\n".join(json.dumps(r) for r in records) + "\nnot json\n", encoding="utf-8")
     upload = cc.transcript_to_upload(path, "sess-1", "auctora")
     assert [m["role"] for m in upload["messages"]] == ["user", "assistant", "tool"]
     assert upload["source"]["model"] == "claude-opus-5-5"
@@ -114,7 +114,7 @@ def test_record_role():
 
 def test_manifest_is_refused_clearly(root, tmp_path):
     m = tmp_path / "manifest-123.json"
-    m.write_text(json.dumps(["conversations.json", "users.json"]))
+    m.write_text(json.dumps(["conversations.json", "users.json"]), encoding="utf-8")
     r = _run_extract(root, str(m), "--conversation", "aaa", "--project", "x", "--out", str(tmp_path / "o.json"))
     assert r.returncode == 1 and "does not look like a conversations file" in (r.stdout + r.stderr)
 
@@ -122,8 +122,8 @@ def test_manifest_is_refused_clearly(root, tmp_path):
 def test_folder_and_multi_file_zip(root, tmp_path):
     folder = tmp_path / "export"
     (folder / "member-a").mkdir(parents=True)
-    (folder / "member-a" / "conversations.json").write_text(json.dumps(EXPORT[:1]))
-    (folder / "conversations-b.json").write_text(json.dumps({"conversations": EXPORT[1:]}))
+    (folder / "member-a" / "conversations.json").write_text(json.dumps(EXPORT[:1]), encoding="utf-8")
+    (folder / "conversations-b.json").write_text(json.dumps({"conversations": EXPORT[1:]}), encoding="utf-8")
     assert {c["uuid"] for c in ex.load_conversations(folder)} == {"aaa", "bbb", "ccc"}
     z = tmp_path / "org.zip"
     with zipfile.ZipFile(z, "w") as f:
@@ -137,12 +137,12 @@ def test_export_links_page(root, tmp_path):
     m = tmp_path / "manifest.json"
     m.write_text(json.dumps({"data_files": [
         {"batch_index": 0, "export_url": "https://x.example/a?sig=1&b=2", "category": "light_metadata", "filename": "light_metadata-000.zip"},
-        {"batch_index": 5, "export_url": "https://x.example/c?sig=3", "category": "conversations", "filename": "conversations-000.zip"}]}))
+        {"batch_index": 5, "export_url": "https://x.example/c?sig=3", "category": "conversations", "filename": "conversations-000.zip"}]}), encoding="utf-8")
     out = tmp_path / "links.html"
     r = subprocess.run([sys.executable, str(root / "tools/export_links.py"), str(m), "--out", str(out), "--no-open"],
-                       capture_output=True, text=True)
+                       capture_output=True, encoding="utf-8", errors="replace")
     assert r.returncode == 0, r.stdout + r.stderr
-    page = out.read_text()
+    page = out.read_text(encoding="utf-8")
     assert page.index("conversations-000.zip") < page.index("light_metadata-000.zip")
     assert "sig=1&amp;b=2" in page
 

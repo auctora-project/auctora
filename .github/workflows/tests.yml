@@ -18,6 +18,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"
       - name: Validate examples
         shell: bash
         run: |

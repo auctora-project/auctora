@@ -16,7 +16,7 @@ def sealed(root, tmp_path):
     ledger = tmp_path / "ledger"
     r = subprocess.run([sys.executable, str(root / "tools" / "auctora.py"), "seal",
                         str(root / "examples" / "mapper" / "conversation.json"),
-                        "--ledger", str(ledger)], capture_output=True, text=True)
+                        "--ledger", str(ledger)], capture_output=True, encoding="utf-8", errors="replace")
     assert r.returncode == 0, r.stdout + r.stderr
     return ledger
 
@@ -95,8 +95,8 @@ def test_matrix_lists_every_paragraph(mapping):
 
 def test_map_refuses_broken_ledger(root, sealed):
     path = sealed / "ledger.jsonl"
-    lines = path.read_text().splitlines()
-    path.write_text("\n".join(lines[:1] + lines[2:]) + "\n")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    path.write_text("\n".join(lines[:1] + lines[2:]) + "\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         cm.build_mapping(root / "examples" / "mapper" / "manuscript.md", sealed, "", False)
     m = cm.build_mapping(root / "examples" / "mapper" / "manuscript.md", sealed, "", True)
@@ -144,7 +144,7 @@ def test_c2pa_assertion(root):
 def test_cli_end_to_end(root, sealed, tmp_path):
     tool = str(root / "tools" / "contribution_mapper.py")
     m = tmp_path / "mapping.json"
-    run = lambda *a: subprocess.run([sys.executable, tool, *a], capture_output=True, text=True)
+    run = lambda *a: subprocess.run([sys.executable, tool, *a], capture_output=True, encoding="utf-8", errors="replace")
     assert run("map", str(root / "examples/mapper/manuscript.md"), "--ledger", str(sealed),
                "--out", str(m)).returncode == 0
     out = tmp_path / "report"
@@ -153,4 +153,4 @@ def test_cli_end_to_end(root, sealed, tmp_path):
     assert {p.name for p in out.iterdir()} == {"contribution.json", "matrix.md", "disclosure.md"}
     assert run("check", str(out / "contribution.json")).returncode == 0
     assert run("c2pa", str(out / "contribution.json"), "--out", str(tmp_path / "a.json")).returncode == 0
-    assert json.loads((tmp_path / "a.json").read_text())["assertions"]
+    assert json.loads((tmp_path / "a.json").read_text(encoding="utf-8"))["assertions"]
